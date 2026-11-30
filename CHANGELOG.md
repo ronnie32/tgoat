@@ -15,6 +15,43 @@ test builds are not guaranteed to migrate your files until the first stable
 release. The full guide is [docs/index.html](https://ronnie32.github.io/tgoat/index.html), and its
 [Known limits](https://ronnie32.github.io/tgoat/limits.html#limits) section lists what is missing.
 
+## [0.1.0-beta.3] - 2026-11-30
+
+### Fixed
+
+- Defender: the alarm (`Defender.Alarm.Active`) now rings only for a fleet
+  that passes the same filters as the attack alert. It rang for every
+  hostile fleet, even trusted players, probes, weak attacks or little at
+  stake, so a spy with 30 probes still sent an ALARM message with
+  `IgnoreProbes` on. Its setting now says it sends an ALARM message: it
+  never played a sound on the computer.
+- Defender: with `IgnoreProbes` on, an espionage mission is now ignored even
+  when your Espionage technology is too low to show its ships. Only probes
+  can fly an espionage mission.
+- `/cancelmission` (`/fleet recall-mission`) now recalls the fleets together,
+  a few seconds apart, like a player on the Fleets page. It recalled them one
+  by one, about 30 seconds each: 16 fleets took 7 minutes. Its reply still
+  names each fleet not recalled and why, and now says when a recall was sent
+  but could not be confirmed.
+- Fleet-save messages (going to sleep, `/ghost`, `/ghostmoons`, Defender) now
+  give the real return: "recalled at …, back at …", "lands at … and stays
+  there", or the mission's own return. A deployment showed a return that
+  never happens, and a recalled fleet its full flight.
+- Repatriation: new setting `Brain.AutoRepatriate.BedtimeShare` (10% by
+  default). With sleep mode on, each celestial's last flight before sleep
+  leaves once its surplus reaches this share of `MinimumResources`. It was a
+  fixed tenth, so a 100 M threshold still sent a planet holding 30 M in the
+  evening: set 100 to keep the full threshold before sleep. The report line
+  of such a flight says it was the last before sleep and which setting
+  lowered the threshold.
+- Fleet-saves now log, at Debug level, the fuel the game really took next to
+  TGoat's prediction, read from pages the send already loads. A ghost with
+  `DeutToLeave` at 0 could leave a little deuterium on a moon (54,000 out of
+  280 M in one report), and this line will show why.
+- Guide: how to open the web interface from a phone or another computer on
+  your network (Getting started, "From a phone or another computer at
+  home").
+
 ## [0.1.0-beta.2] - 2026-11-28
 
 ### Fixed

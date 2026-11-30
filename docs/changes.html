@@ -32,7 +32,7 @@
     </ul>
   </nav>
   <aside class="alpha-banner" role="note" aria-label="Alpha warning">
-    <p><strong>Beta software (0.1.0-beta.2).</strong> Expect bugs. Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
+    <p><strong>Beta software (0.1.0-beta.3).</strong> Expect bugs. Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
   </aside>
 </div>
 
@@ -85,7 +85,7 @@
 <h2 id="every">Every change from TBot 3.6</h2>
 <aside class="in-short" aria-label="In short">
 <ul>
-  <li>Every difference between TBot 3.6 and TGoat that a player can notice: <span data-count="rows">381</span> rows in <span data-count="features">31</span> features.</li>
+  <li>Every difference between TBot 3.6 and TGoat that a player can notice: <span data-count="rows">382</span> rows in <span data-count="features">31</span> features.</li>
   <li>Each row gives a topic, what TBot did and what TGoat does now.</li>
   <li>Type a few words in the filter to keep only the rows that contain them.</li>
   <li>For the short version, read <a href="from-tbot.html">What changes for you</a>.</li>
@@ -97,7 +97,7 @@
   <label for="change-filter-input" style="display:block;font-weight:600;margin-bottom:.35rem">Filter the rows</label>
   <input id="change-filter-input" type="search" autocomplete="off" spellcheck="false" placeholder="for example: deuterium, fleet-save, MinFields" aria-describedby="change-filter-status" style="box-sizing:border-box;width:100%;max-width:30rem;font:inherit;padding:.5rem .7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)">
   <button type="button" id="change-filter-all" style="font:inherit;margin:.5rem 0 0;padding:.4rem .8rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer">Open all</button>
-  <p id="change-filter-status" aria-live="polite" style="margin:.5rem 0 0;color:var(--muted)">Showing all <span data-count="rows">381</span> rows. Every word you type must appear in a row.</p>
+  <p id="change-filter-status" aria-live="polite" style="margin:.5rem 0 0;color:var(--muted)">Showing all <span data-count="rows">382</span> rows. Every word you type must appear in a row.</p>
 </div>
 <p>"Before" is what TBot 3.6 did. "Now" is what TGoat does. A dash means the behaviour did not exist.</p>
 
@@ -117,8 +117,9 @@
     <tr><th scope="row">Default interval</th><td>1 to 22 min: about 30% of attacks with a 10-minute flight were seen too late.</td><td>1 to 5 min. A value written in the settings file is kept; a file still at TBot's 22 takes 5 at import, unless its minimum is 5 or more.</td></tr>
     <tr><th scope="row">Order of actions</th><td>Synchronous notification (up to 60 s with two channels), then spying and the message, then the fleet-save.</td><td>Spying, then, with <code>Defender.Autofleet.Departure</code> Now (the default), the fleet-save and the message; with Delayed or LastMoment, the message at once and the fleet-save later. The notification is sent in the background.</td></tr>
     <tr><th scope="row">Fleet-save: speed, destination, recall</th><td>Full speed, the cheapest destination first, even one of your moons under attack; the moon or planet at the same position only as the last resort, with all the deuterium; recalled at half the flight, so its return could be predicted from a phalanx.</td><td>Never one of your planets or moons that a hostile fleet targets (a warning if none is left); the last resort leaves <code>DeutToLeave</code> behind. Five options: departure at the last moment (<code>Departure</code>), the cheapest speed (<code>Speed</code>), the moon or planet first when no hostile fleet targets it (<code>SwitchFirst</code>), a fixed destination (<code>Target</code>, <code>TargetMission</code>). The recall moment is drawn at random so the fleet lands back only after the hostile arrivals known on its planet or moon, plus the safety margin; a warning when no moment is safe.</td></tr>
-    <tr><th scope="row">Alarm (<code>Defender.Alarm.Active</code>) and "ENEMY ACTIVITY!!!"</th><td>On every check while the attack lasted.</td><td>Once per new attack.</td></tr>
+    <tr><th scope="row">Alarm (<code>Defender.Alarm.Active</code>) and "ENEMY ACTIVITY!!!"</th><td>A beep on the computer at every check while any hostile fleet was listed, even probes or a trusted player.</td><td>An ALARM message on every Telegram and Discord channel you set up, no sound. Once per new attack, and only for an attack the Defender does not ignore (<code>WhiteList</code>, <code>IgnoreProbes</code>, <code>IgnoreWeakAttack</code>, <code>IgnoreAttackIfIHave</code>).</td></tr>
     <tr><th scope="row">Attack composition</th><td>From cached research.</td><td>From the report.</td></tr>
+    <tr><th scope="row">Espionage mission with hidden ships (<code>IgnoreProbes</code>)</th><td>Alerted as an attack whenever Espionage technology was below 8.</td><td>Ignored: the game sends only probes on an espionage mission, so it needs no ships shown. Other missions with hidden ships are still alerted.</td></tr>
     <tr><th scope="row">Fleet-save settings</th><td>The sleep mode's (<code>SleepMode.AutoFleetSave</code>).</td><td>Its own: <code>Defender.Autofleet.DeutToLeave</code>, <code>Recall</code> and <code>DefaultMission</code>.</td></tr>
     <tr><th scope="row">Attack on a brand-new celestial</th><td>With <code>UseCurrentCelestial</code>, the celestial stayed unknown, so there was no fleet-save, until another feature read the celestial list again.</td><td>The list is read again, at most once per check.</td></tr>
     <tr><th scope="row">All fleet slots in use</th><td>The fleet-save failed ("no fleet slot") and the fleet stayed exposed: nothing was freed.</td><td>Each planned fleet-save gets a slot reserved until impact. The Defender waits for a fleet that is back before then. Otherwise it recalls the bot fleet (AutoFarm, harvest, expedition, discovery) that would be back soonest. Otherwise it warns the player at once to free a slot.</td></tr>
@@ -383,7 +384,7 @@
     <tr><th scope="row">Deuterium of planets</th><td>Emptied: the next fleet-save failed.</td><td>The fuel for a fleet-save stays; a moon also keeps <code>LeaveDeut.DeutToLeave</code>.</td></tr>
     <tr><th scope="row">Supply origin</th><td>Emptied, then supplied again from the hub.</td><td>Never repatriated by the Brain; a command can.</td></tr>
     <tr><th scope="row">Celestials read</th><td>All of them, every pass.</td><td>All of them at most once every 6 h; in between, those the estimate says are ready.</td></tr>
-    <tr><th scope="row">In the evening</th><td>Stopped as soon as a return would fall during sleep.</td><td>Each celestial ships one last time before bedtime, from a tenth of the threshold; its transport is back 15 to 90 min before sleep.</td></tr>
+    <tr><th scope="row">In the evening</th><td>Stopped as soon as a return would fall during sleep.</td><td>Each celestial ships one last time before bedtime, from a share of the threshold (<code>BedtimeShare</code>, 10%); its transport is back 15 to 90 min before sleep.</td></tr>
     <tr><th scope="row">Return during sleep</th><td>Stopped the whole pass.</td><td>Skips that celestial only.</td></tr>
     <tr><th scope="row"><code>TargetAssociateMoon</code></th><td>Planet to its moon and moon to its planet: a round trip; <code>Target</code> required.</td><td>Each planet to its own moon; no moon emptied; <code>Target</code> optional, for planets without a moon.</td></tr>
     <tr><th scope="row">Planet as destination</th><td>Nothing said so.</td><td>A warning once per revision: a phalanx sees arrivals on a planet.</td></tr>
@@ -705,7 +706,7 @@
     <tr><th scope="row">Deploy and Switch</th><td>Announced success even when it failed.</td><td>Report the real result.</td></tr>
     <tr><th scope="row"><code>/build</code></th><td>Did not work for defences.</td><td>Works for defences.</td></tr>
     <tr><th scope="row"><code>/wakeup</code> on an awake instance, <code>/cancelghostsleep</code> with nothing to cancel</th><td>An error.</td><td>A plain answer.</td></tr>
-    <tr><th scope="row"><code>/ping</code></th><td>No version.</td><td>Answers "Pong, TGoat 0.1.0-beta.2". The regular sign of life also gives the version.</td></tr>
+    <tr><th scope="row"><code>/ping</code></th><td>No version.</td><td>Answers "Pong, TGoat 0.1.0-beta.3". The regular sign of life also gives the version.</td></tr>
     <tr><th scope="row">Discord webhook (<code>DiscordWebhook.Active</code>)</th><td>—</td><td>Posts as "TGoat" unless you set <code>DiscordWebhook.Username</code>.</td></tr>
     <tr><th scope="row">Discord bot</th><td>None.</td><td>Every Telegram command. See <a href="discord.html#discord">Discord bot</a>.</td></tr>
   </tbody>
@@ -875,7 +876,7 @@
 </section>
 
 <footer>
-  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/changes.html</code> in the project. Build 0.1.0-beta.2 (beta). <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
+  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/changes.html</code> in the project. Build 0.1.0-beta.3 (beta). <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
 </footer>
 
 </main>
