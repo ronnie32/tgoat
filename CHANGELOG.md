@@ -15,6 +15,31 @@ test builds are not guaranteed to migrate your files until the first stable
 release. The full guide is [docs/index.html](https://ronnie32.github.io/tgoat/index.html), and its
 [Known limits](https://ronnie32.github.io/tgoat/limits.html#limits) section lists what is missing.
 
+## [0.1.0-beta.4] - 2026-12-01
+
+### Changed
+
+- New update channel, Beta: a beta or release candidate now follows the
+  betas, release candidates and stable versions only, so it is never offered
+  the alpha of the next version, which adds features before they are tested.
+  `Update.Channel` takes Alpha, Beta or Stable; set it to Alpha to try the
+  alphas. The Docker image gets a matching `beta` tag.
+
+### Fixed
+
+- Project Orion: a planet with an anomaly beside it is a target again.
+  Anomalies land on positions that already hold a planet, often an inactive
+  one, and TGoat skipped the whole position for the hours the anomaly stays,
+  so AutoFarm, espionage and the scans lost those targets. A slot that holds
+  only an anomaly stays occupied: never a colony, discovery or farm target.
+- Your fleet on an Anomaly Encounter mission is now shown heading to the
+  anomaly, not to the planet at the same coordinates, so TGoat no longer
+  takes it for a fleet sent to that planet.
+- The Orion reward notification now gives the real deadline. It said to claim
+  within the hour, but rewards stay claimable while the anomaly lasts; they
+  are lost one hour after it ends. It also says rewards are claimed wave by
+  wave, for the lithium shown on the Collect Rewards button.
+
 ## [0.1.0-beta.3] - 2026-11-30
 
 ### Fixed

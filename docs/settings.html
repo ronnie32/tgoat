@@ -32,7 +32,7 @@
     </ul>
   </nav>
   <aside class="alpha-banner" role="note" aria-label="Alpha warning">
-    <p><strong>Beta software (0.1.0-beta.3).</strong> Expect bugs. Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
+    <p><strong>Beta software (0.1.0-beta.4).</strong> Expect bugs. Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
   </aside>
 </div>
 
@@ -189,7 +189,7 @@
     <tr><th scope="row"><code>General.AllowOutlawAttacks</code></th><td>false</td><td>See the options above. A Defender fleet-save whose fixed destination (<code>Defender.Autofleet.Target</code>) is such a player goes there only when nothing else saves the fleet, with a warning: losing the fleet would be worse.</td></tr>
     <tr><th scope="row"><code>General.YieldWhenYouPlay.Active</code>, <code>General.YieldWhenYouPlay.QuietMinutes</code></th><td>true and 10 min</td><td>When you start, cancel or speed up something in a queue of the game yourself, the features that build or send fleets wait until you have done nothing in the game for this many minutes (1 to 120), then start again one by one. The Defender keeps watching. Off: they carry on. See <a href="interface.html#ui-you-play">While you play</a>.</td></tr>
     <tr><th scope="row"><code>Notifications.Level</code></th><td>Everything</td><td>What an instance sends to Telegram and Discord: Attacks (attacks only), Important (attacks, warnings, errors, sleep mode and proposals) or Everything. The web interface still shows everything. The <a href="interface.html#ui-assistant">setup assistant</a> asks this question.</td></tr>
-    <tr><th scope="row"><code>Notifications.OrionReward</code></th><td>true</td><td>One notification when the game shows an Orion reward waiting to be claimed (claim it within the hour). The mark TGoat reads comes from the game's script and has not yet been seen on a real Orion page. TGoat sees it only when it loads a full game page, so not at night with <code>Defender.NightWatch</code> on <code>OnAlert</code>. TGoat never claims it.</td></tr>
+    <tr><th scope="row"><code>Notifications.OrionReward</code></th><td>true</td><td>One notification when the game shows an Orion reward waiting to be claimed. Rewards are claimed in the game wave by wave, for lithium; unclaimed ones are lost one hour after the anomaly ends. TGoat sees it only when it loads a full game page, so not at night with <code>Defender.NightWatch</code> on <code>OnAlert</code>. TGoat never claims it.</td></tr>
     <tr><th scope="row"><code>Notifications.OfficerEnding</code></th><td class="num">48 h</td><td>One notification when a hired officer (Commander, Admiral, Engineer, Geologist, Technocrat) may end within this many hours, so you can extend it in the game; 0: none. The game only shows "more than N days": TGoat knows the end to within a day at first, then to within minutes once that count drops, from the pages it loads anyway. With all five hired, it adds that the Commanding Staff bonus ends with the first. TGoat never hires or extends an officer.</td></tr>
     <tr><th scope="row"><code>Logging.Style</code> (<code>tgoat.json</code>)</th><td>Readable</td><td>How a log line looks in the console, <code>TGoat.log</code> and the Logs page: Readable (time, instance › feature, the message; in a terminal, long messages wrap with their reasons below), Levels (<code>[Warning]</code>) or TBot (<code>[17:56:25 INF Main|Directives]</code>). Applies at once.</td></tr>
     <tr><th scope="row"><code>Logging.Colours</code> (<code>tgoat.json</code>)</th><td>Levels and features</td><td>Levels and features, Levels only, or None. The <code>NO_COLOR</code> environment variable turns the console colours off.</td></tr>
@@ -197,7 +197,7 @@
     <tr><th scope="row"><code>Update.Mode</code> (<code>tgoat.json</code>)</th><td>Notify</td><td>New versions from GitHub: Notify (tells you once, Install button in the web interface), Install (installs by itself at a quiet moment) or Never (never contacts GitHub). In the Docker image, Install works as Notify: pull the new image (<a href="start.html#docker-update">how</a>). See <a href="start.html#updates">Updates</a>.</td></tr>
     <tr><th scope="row"><code>Community.Mode</code> (<code>tgoat.json</code>)</th><td>On</td><td>The online library of shared profiles. On: the Community view lists them and you can publish yours. Off: the view is hidden and TGoat never contacts the library; sharing by code or file still works. See <a href="#sharing-profiles">Sharing profiles</a>.</td></tr>
     <tr><th scope="row"><code>Community.URL</code> (<code>tgoat.json</code>)</th><td>TGoat's library</td><td>HTTPS address of the library. Change it only for a library you host yourself.</td></tr>
-    <tr><th scope="row"><code>Update.Channel</code> (<code>tgoat.json</code>)</th><td>Alpha in an alpha build, else Stable</td><td>Alpha follows every version, test versions included; Stable only the stable ones.</td></tr>
+    <tr><th scope="row"><code>Update.Channel</code> (<code>tgoat.json</code>)</th><td>Alpha in an alpha build, Beta in a beta or release candidate, else Stable</td><td>Alpha follows every version, alphas included; Beta the betas, release candidates and stable versions, never an alpha; Stable only the stable ones.</td></tr>
   </tbody>
 </table>
 </div>
@@ -294,7 +294,7 @@
 </section>
 
 <footer>
-  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/settings.html</code> in the project. Build 0.1.0-beta.3 (beta). <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
+  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/settings.html</code> in the project. Build 0.1.0-beta.4 (beta). <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
 </footer>
 
 </main>

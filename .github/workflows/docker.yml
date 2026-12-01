@@ -7,9 +7,10 @@
 # 2. smoke: on an amd64 and an arm64 runner, start that exact image with
 #    docker/docker-compose.yml, set the password through docker compose exec,
 #    and check /ping, the sign-in and the API.
-# 3. publish: only then tag it <version>, alpha, and latest for a stable
-#    version (alpha follows every version, latest only stable ones, like
-#    Update.Channel).
+# 3. publish: only then tag it <version>, alpha, beta for a beta, a release
+#    candidate or a stable version, and latest for a stable version (alpha
+#    follows every version, beta every one but the alphas, latest only
+#    stable ones, like Update.Channel).
 #
 # Actions are pinned by full commit SHA; only actions/checkout is used, the
 # rest is the docker CLI already on the runners. Every image input is pinned
@@ -27,7 +28,7 @@
 #   so tag releases on main once this file is there. The Docker files
 #   (docker/: verifier, key, Dockerfile, compose) always come from the
 #   default branch, never from an older tag.
-# - A manual run builds any release tag, and moves alpha/latest only when
+# - A manual run builds any release tag, and moves alpha/beta/latest only when
 #   its "aliases" box is checked (off by default): rebuilding an old release
 #   must not move them backwards. A release run always moves them.
 
@@ -43,7 +44,7 @@ on:
         required: true
         type: string
       aliases:
-        description: Also move alpha (and latest for a stable version) to it; only for the newest release
+        description: Also move alpha (beta for a beta, rc or stable version, latest for a stable one) to it; only for the newest release
         required: false
         type: boolean
         default: false
@@ -95,7 +96,8 @@ jobs:
           fi
           version="${tag#v}"
           aliases="alpha"
-          if [[ "$version" != *-* ]]; then aliases="alpha latest"; fi
+          if [[ "$version" == *-beta.* || "$version" == *-rc.* ]]; then aliases="alpha beta"; fi
+          if [[ "$version" != *-* ]]; then aliases="alpha beta latest"; fi
           if [[ "$EVENT_NAME" == "workflow_dispatch" && "$INPUT_ALIASES" != "true" ]]; then aliases=""; fi
           {
             echo "tag=$tag"

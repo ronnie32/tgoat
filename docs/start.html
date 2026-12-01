@@ -32,7 +32,7 @@
     </ul>
   </nav>
   <aside class="alpha-banner" role="note" aria-label="Alpha warning">
-    <p><strong>Beta software (0.1.0-beta.3).</strong> Expect bugs. Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="#alpha">Read the warnings before you start.</a></p>
+    <p><strong>Beta software (0.1.0-beta.4).</strong> Expect bugs. Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="#alpha">Read the warnings before you start.</a></p>
   </aside>
 </div>
 
@@ -205,7 +205,7 @@
 
 <section aria-labelledby="docker">
 <h2 id="docker">Run TGoat in Docker</h2>
-<p>The image <code>ghcr.io/ronnie32/tgoat</code> runs on Linux (amd64 or arm64) and in Docker Desktop. It holds the program of each release, taken from the signed archive once its signature and checksums check out. Its tags: a version, such as <code>0.1.0-alpha.2</code>; <code>alpha</code>, the newest version, test versions included; <code>latest</code>, the newest stable version.</p>
+<p>The image <code>ghcr.io/ronnie32/tgoat</code> runs on Linux (amd64 or arm64) and in Docker Desktop. It holds the program of each release, taken from the signed archive once its signature and checksums check out. Its tags: a version, such as <code>0.1.0-alpha.2</code>; <code>alpha</code>, the newest version, alphas included; <code>beta</code>, the newest beta, release candidate or stable version; <code>latest</code>, the newest stable version.</p>
 
 <h3 id="docker-start">First start</h3>
 <ol>
@@ -379,7 +379,7 @@ docker compose up -d</code></pre>
   <li><strong>Install</strong>: TGoat installs each new version by itself.</li>
   <li><strong>Never</strong>: TGoat never contacts GitHub.</li>
 </ul>
-<p><code>Update.Channel</code> chooses the versions: <strong>Alpha</strong> follows every version, test versions included, and <strong>Stable</strong> only the stable ones. An alpha build follows Alpha unless you change it.</p>
+<p><code>Update.Channel</code> chooses the versions. <strong>Alpha</strong> follows every version, including the alphas, where new features arrive first. <strong>Beta</strong> follows the betas, release candidates and stable versions, which only fix what is there. <strong>Stable</strong> follows only the stable ones. A build follows its own channel unless you change it, so a beta is never moved to the next alpha.</p>
 <p><strong>During the alpha, keep Notify</strong>, and back up <code>config/</code> and <code>data/</code> before you click Install: an alpha may change your files.</p>
 
 <h3 id="update-install">How an update installs</h3>
@@ -430,7 +430,7 @@ sha256sum --ignore-missing -c checksums.txt</code></pre>
 </section>
 
 <footer>
-  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/start.html</code> in the project. Build 0.1.0-beta.3 (beta). <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
+  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/start.html</code> in the project. Build 0.1.0-beta.4 (beta). <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
 </footer>
 
 </main>

@@ -8,9 +8,10 @@
 
 services:
   tgoat:
-    # :alpha follows every version, :latest only stable ones.
-    # Or pin one, such as ghcr.io/ronnie32/tgoat:0.1.0-alpha.2
-    image: ghcr.io/ronnie32/tgoat:alpha
+    # :beta follows the betas, release candidates and stable versions;
+    # :alpha every version, alphas included; :latest only stable ones.
+    # Or pin one, such as ghcr.io/ronnie32/tgoat:0.1.0-beta.4
+    image: ghcr.io/ronnie32/tgoat:beta
     container_name: tgoat
     restart: unless-stopped
     # Owner of config/, data/ and log/ (id -u and id -g give yours).
