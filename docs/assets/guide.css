@@ -325,6 +325,15 @@ main { max-width: 48rem; margin: 0 auto; padding-bottom: 5rem; }
   color: var(--warn-text); background: var(--warn-bg);
   font-size: .72rem; font-weight: 700; letter-spacing: .03em; text-transform: none; vertical-align: middle;
 }
+/* Parts of the guide about Project Orion: only in the 0.2.0 alpha line. */
+section[data-paid="orion"] > :is(h2, h3, h4):first-child::after,
+details[data-paid="orion"] > summary::after, tr[data-paid="orion"] > :first-child::after,
+li[data-paid="orion"]::after, span[data-paid="orion"]::after {
+  content: "0.2.0 alpha"; display: inline-block; margin-left: .4rem; padding: 0 .45rem;
+  border: 1px solid var(--warn-border); border-radius: 999px;
+  color: var(--warn-text); background: var(--warn-bg);
+  font-size: .7rem; font-weight: 700; letter-spacing: .03em; text-transform: none; vertical-align: middle; white-space: nowrap;
+}
 .alpha-banner {
   background: var(--warn-bg); color: var(--warn-text);
   border: 1px solid var(--warn-border); border-left-width: 5px; border-radius: 0 10px 10px 0;

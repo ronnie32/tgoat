@@ -6,7 +6,9 @@ TGoat is a bot that plays your OGame accounts. It is the successor of TBot 3.6 a
 
 **Read the guide: [ronnie32.github.io/tgoat](https://ronnie32.github.io/tgoat/)**
 
-> **Beta: `0.1.0-beta.4`.** Expect bugs, and back up `config/` and `data/` before each update. Using a bot breaks OGame's rules (Gameforge's terms of use): your account can be banned. Use it at your own risk, ideally on a secondary account, and start with every feature off.
+> **Stable: `0.1.0`.** Back up `config/` and `data/` before each update. Using a bot breaks OGame's rules (Gameforge's terms of use): your account can be banned. Use it at your own risk, ideally on a secondary account, and start with every feature off.
+>
+> **Alpha: `0.2.0-alpha.1`**, with IAS, the anomalies of Project Orion. Alphas get new features first and are less tested. A stable version never moves to an alpha by itself: set `Update.Channel` to Alpha to follow them.
 
 ## What it does
 
@@ -43,7 +45,7 @@ Then open `http://localhost:9090` and sign in. [Run TGoat in Docker](https://ron
 
 ## Signed releases
 
-Every release is signed. `checksums.txt` lists the SHA-256 of each archive, and `checksums.txt.sig` is its ed25519 signature (base64) by the TGoat release key. TGoat installs an update only if both check out, and never an older version.
+Every release is signed. `checksums.txt` lists the SHA-256 of each archive, and `checksums.txt.sig` is its ed25519 signature (base64) by the TGoat release key. TGoat installs an update only if both check out, and never an older version. The program itself carries a signature too: a copy that someone changed refuses to start, so take TGoat from this page only.
 
 To check a release by hand (OpenSSL 3; the one shipped with Git for Windows works), save the public key below as `tgoat-release.pub`, download the archive, `checksums.txt` and `checksums.txt.sig`, then run:
 

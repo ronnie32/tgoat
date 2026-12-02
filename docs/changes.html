@@ -31,8 +31,8 @@
       <li><a href="limits.html">Limits</a></li>
     </ul>
   </nav>
-  <aside class="alpha-banner" role="note" aria-label="Alpha warning">
-    <p><strong>Beta software (0.1.0-beta.4).</strong> Expect bugs. Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
+  <aside class="alpha-banner" role="note" aria-label="Warning">
+    <p><strong>TGoat 0.1.0.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
   </aside>
 </div>
 
@@ -85,7 +85,7 @@
 <h2 id="every">Every change from TBot 3.6</h2>
 <aside class="in-short" aria-label="In short">
 <ul>
-  <li>Every difference between TBot 3.6 and TGoat that a player can notice: <span data-count="rows">382</span> rows in <span data-count="features">31</span> features.</li>
+  <li>Every difference between TBot 3.6 and TGoat that a player can notice: <span data-count="rows">389</span> rows in <span data-count="features">32</span> features.</li>
   <li>Each row gives a topic, what TBot did and what TGoat does now.</li>
   <li>Type a few words in the filter to keep only the rows that contain them.</li>
   <li>For the short version, read <a href="from-tbot.html">What changes for you</a>.</li>
@@ -97,7 +97,7 @@
   <label for="change-filter-input" style="display:block;font-weight:600;margin-bottom:.35rem">Filter the rows</label>
   <input id="change-filter-input" type="search" autocomplete="off" spellcheck="false" placeholder="for example: deuterium, fleet-save, MinFields" aria-describedby="change-filter-status" style="box-sizing:border-box;width:100%;max-width:30rem;font:inherit;padding:.5rem .7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)">
   <button type="button" id="change-filter-all" style="font:inherit;margin:.5rem 0 0;padding:.4rem .8rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer">Open all</button>
-  <p id="change-filter-status" aria-live="polite" style="margin:.5rem 0 0;color:var(--muted)">Showing all <span data-count="rows">382</span> rows. Every word you type must appear in a row.</p>
+  <p id="change-filter-status" aria-live="polite" style="margin:.5rem 0 0;color:var(--muted)">Showing all <span data-count="rows">389</span> rows. Every word you type must appear in a row.</p>
 </div>
 <p>"Before" is what TBot 3.6 did. "Now" is what TGoat does. A dash means the behaviour did not exist.</p>
 
@@ -559,6 +559,24 @@
 </table>
 </div>
 </details>
+<details class="feature" id="fbf-orion" data-paid="orion">
+<summary id="orion">IAS, Project Orion (7)</summary>
+<div class="table-wrap" role="region" aria-label="IAS, before and now" tabindex="0">
+<table class="bn">
+  <caption class="sr-only">IAS: TBot 3.6 compared with TGoat</caption>
+  <thead><tr><th scope="col">Topic</th><th scope="col">Before: TBot 3.6</th><th scope="col">Now: TGoat</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">IAS, the Interstellar Anomaly Scanner of Project Orion (<code>IAS</code>, off by default)</th><td>Did not exist.</td><td>TGoat raises the sum of your anomaly scanners to <code>AnomalyLevel</code> (10), always on the lowest scanner, from what the Brain's reserves leave. It makes lithium from the food your population does not eat first, then metal, deuterium and crystal only to keep <code>Lithium.ReserveHours</code> (6) hours in stock. It scans when a discovery slot is free and the lithium covers the claims to come, values each card in metal against its claims, its share of the scan, the fuel and the expected losses, and plays the best one whose return reaches <code>MinReturn</code> (2). PvE only by default (<code>PvP</code> off). Deliveries get cargo ships only; combats get the cheapest fleet that wins every simulated wave (<code>CombatMargin</code>, 25%). Suggest by default: each mission is proposed first. Rewards are claimed wave by wave with lithium, never dark matter. No mission holds through your sleep or a break, except a PvE delivery with <code>AllowDuringSleep</code>. Once a mission unlocks it, the Control Center is built level by level, the lowest first, only when a level pays back within <code>ControlCenter.PaybackDays</code> (60) from what its kind of reward brought in over the last 14 days. Two options, off by default: <code>LateDeparture</code> sends the fleet later or slower so that a shorter holding step covers it, and <code>BuyDiscoverySlot</code> buys one more discovery slot when the measured profit pays it back within <code>PaybackDays</code> (30).</td></tr>
+    <tr><th scope="row">Going back after a dodge (<code>IAS.ReturnAfterDodge</code>, 0 by default)</th><td>Did not exist.</td><td>When TGoat recalled a fleet from a PvP anomaly before a player's attack, it sends a fleet back for the waves left, this many times per anomaly at most. An attack goes home right after its fight, so the fleet is timed to land a few seconds after it: no wave is lost when the ships are at hand. The fleet is picked as for a first send, judged on the waves left only, then watched and recalled like the first.</td></tr>
+    <tr><th scope="row">Who comes to a PvP anomaly (<code>IAS.RecallOnJoin</code>, off)</th><td>Did not exist.</td><td>TGoat reads what each other player's fleet comes to do: attack, join on the same mission as yours, or spy with probes. Only an attack makes it recall your fleet, and not one that lands before your fleet arrives. <code>IAS.RecallOnJoin</code> also recalls it for a player who joins.</td></tr>
+    <tr><th scope="row">Facing an attack on a PvP anomaly (<code>IAS.RecallLead</code>, <code>IAS.Stand</code>, both off)</th><td>Did not exist.</td><td>Probes of another player on your anomaly make TGoat read the IAS Missions tab every minute for an hour. Before an attack, <code>IAS.RecallLead</code> keeps your fleet for a wave that lands first and recalls it at the second, and <code>IAS.Stand</code> keeps it when it wins the simulated fight. The Defender follows these choices.</td></tr>
+    <tr><th scope="row">PvP danger (<code>IAS.PvPRisk</code>, on)</th><td>Did not exist.</td><td>TGoat remembers who attacked your IAS fleets and skips PvP anomalies near their planets for a week. With <code>IAS.PvPRisk.Hunters</code>, it also skips those with too many stronger players nearby, read from the universe's public files.</td></tr>
+    <tr><th scope="row">IAS page and <code>/ias</code></th><td>Did not exist.</td><td>The IAS page shows the lithium with each planet's conversion and why, the scanners against <code>IAS.AnomalyLevel</code>, every card of the last scan with its value, costs, return and fate, the missions with their waves and rewards, and the proposals with <strong>Accept</strong> and <strong>Refuse</strong>. <code>/ias</code> gives the same in short on Telegram and Discord.</td></tr>
+    <tr><th scope="row">IAS notifications</th><td>Did not exist.</td><td>Three settings: <code>Notifications.IASMissions</code> (on: activation, fleet, recall, a discovery slot bought, end of mission with its rewards), <code>IASWaves</code> (off: each wave and each claim) and <code>IASProblems</code> (on: fleet lost, no fleet in time, a player's attack on a PvP anomaly you hold, lithium short for a claim). While IAS plays, the "reward waiting" notice is not sent: TGoat claims it.</td></tr>
+  </tbody>
+</table>
+</div>
+</details>
 <details class="feature" id="fbf-fleet-sends">
 <summary id="fleet-sends">Fleet sends (8)</summary>
 <div class="table-wrap" role="region" aria-label="Fleet sends, before and now" tabindex="0">
@@ -684,7 +702,7 @@
     <tr><th scope="row">Spending priority, Settings page</th><td>—</td><td>The same kind of list (<code>Brain.SpendingPriority</code>).</td></tr>
     <tr><th scope="row">A feature's notification</th><td>No feature named; a few messages had a name typed in front.</td><td>Every notification names its feature: in bold on Telegram, in the title on Discord ("Directives · Action completed"). TGoat's own messages are unchanged.</td></tr>
     <tr><th scope="row">Game session lost again and again</th><td>Up to 10 logins in 4 minutes, silently.</td><td>At most 3 automatic logins in 30 minutes, then one notification with the number of losses and the time of the next login; at most one per half hour.</td></tr>
-    <tr><th scope="row">Project Orion (30 November 2026)</th><td>Did not exist.</td><td>TGoat reads past Orion: anomalies are never targets, an attack on your fleet at an anomaly is told apart from an attack on a planet, and a building TGoat does not know in a production queue no longer hides the queue. It tells you when a reward waits (<code>Notifications.OrionReward</code>). It never plays Orion.</td></tr>
+    <tr><th scope="row">Project Orion (30 November 2026)</th><td>Did not exist.</td><td>TGoat reads past Project Orion: anomalies are never targets, an attack on your fleet at an anomaly is told apart from an attack on a planet, and a building TGoat does not know in a production queue no longer hides the queue. It tells you when a reward waits (<code>Notifications.IASReward</code>, first named <code>Notifications.OrionReward</code>, a name still read). It never plays IAS<span data-paid="orion"> unless you turn <a href="#fbf-orion">IAS</a> on</span>.</td></tr>
     <tr><th scope="row">Account marked as an outlaw</th><td>Nothing was said.</td><td>A warning when a galaxy view marks your account as an outlaw (o): for up to 7 days every player can attack it without penalty. One line when it no longer does.</td></tr>
     <tr><th scope="row">When an officer ends</th><td>Only whether each officer is hired.</td><td>TGoat works out when each officer ends from the "more than N days" the game shows, to within minutes once that count drops. One notification before the end (<code>Notifications.OfficerEnding</code>, 48 h), and the officers with their end at login.</td></tr>
   </tbody>
@@ -706,7 +724,7 @@
     <tr><th scope="row">Deploy and Switch</th><td>Announced success even when it failed.</td><td>Report the real result.</td></tr>
     <tr><th scope="row"><code>/build</code></th><td>Did not work for defences.</td><td>Works for defences.</td></tr>
     <tr><th scope="row"><code>/wakeup</code> on an awake instance, <code>/cancelghostsleep</code> with nothing to cancel</th><td>An error.</td><td>A plain answer.</td></tr>
-    <tr><th scope="row"><code>/ping</code></th><td>No version.</td><td>Answers "Pong, TGoat 0.1.0-beta.4". The regular sign of life also gives the version.</td></tr>
+    <tr><th scope="row"><code>/ping</code></th><td>No version.</td><td>Answers "Pong, TGoat 0.1.0". The regular sign of life also gives the version.</td></tr>
     <tr><th scope="row">Discord webhook (<code>DiscordWebhook.Active</code>)</th><td>—</td><td>Posts as "TGoat" unless you set <code>DiscordWebhook.Username</code>.</td></tr>
     <tr><th scope="row">Discord bot</th><td>None.</td><td>Every Telegram command. See <a href="discord.html#discord">Discord bot</a>.</td></tr>
   </tbody>
@@ -824,7 +842,7 @@
     <tr><th scope="row">Target check and fleet send</th><td>Every hidden field of the dispatch page was posted, with fields the page never sends.</td><td>Exactly the fields the game's page sends (OGame 13.1).</td></tr>
     <tr><th scope="row">Loot priorities</th><td>Metal 1, crystal 2, deuterium 3, and the page's food priority left at 1: two priorities at 1, which the page never sends.</td><td>Metal 1, crystal 2, deuterium 3, food 4.</td></tr>
     <tr><th scope="row">Recall request</th><td>One request (GET); an unreadable answer counted as a recall.</td><td>The OGame 13.1 page's request (POST), sent once; refused or unreadable, the fleet list is read again, and the error says the fleet was NOT recalled, unless it is already flying back.</td></tr>
-    <tr><th scope="row">Server version</th><td>Never read.</td><td>Read at login from the game's pages and logged ("Game server runs OGame 13.1.1"); a warning when the server runs a newer OGame than the one TGoat was checked against (<code>server_version_newer</code>), or does not say (<code>server_version_unknown</code>).</td></tr>
+    <tr><th scope="row">Server version</th><td>Never read.</td><td>Read at login from the game's pages and logged ("Game server runs OGame 13.2.0"); a warning when the server runs a newer OGame than the one TGoat was checked against (<code>server_version_newer</code>), or does not say (<code>server_version_unknown</code>).</td></tr>
     <tr><th scope="row">A build the game does not offer</th><td>The order was sent anyway and the game refused it: two requests, and an order no player can click (the page shows no button).</td><td>TGoat reads the item's status on the build page it opens anyway for the order's token: an item the page greys out is not ordered (<code>build_not_offered</code>, with the game's own reason, such as "Not enough resources!"). One request instead of two. A facility is ordered from the Facilities page, where a player builds it.</td></tr>
   </tbody>
 </table>
@@ -876,7 +894,7 @@
 </section>
 
 <footer>
-  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/changes.html</code> in the project. Build 0.1.0-beta.4 (beta). <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
+  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/changes.html</code> in the project. Build 0.1.0. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
 </footer>
 
 </main>

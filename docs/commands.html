@@ -31,8 +31,8 @@
       <li><a href="limits.html">Limits</a></li>
     </ul>
   </nav>
-  <aside class="alpha-banner" role="note" aria-label="Alpha warning">
-    <p><strong>Beta software (0.1.0-beta.4).</strong> Expect bugs. Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
+  <aside class="alpha-banner" role="note" aria-label="Warning">
+    <p><strong>TGoat 0.1.0.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
   </aside>
 </div>
 
@@ -98,7 +98,7 @@
     <tr><th scope="row"><code>/settings set &lt;setting&gt; &lt;value|default&gt;</code></th><td><code>/settings set</code></td><td>Change a setting at once, even offline. <code>default</code> resets it.</td></tr>
     <tr><th scope="row"><code>/settings undo</code></th><td><code>/settings undo</code></td><td>Undo your last change.</td></tr>
     <tr><th scope="row"><code>/mode [human|rage|custom]</code></th><td><code>/mode</code></td><td>Show the play mode and what it does, or set it to Human, RAGE or Custom. It is written like a settings edit, works offline and <code>/settings undo</code> reverts it. See <a href="interface.html#ui-mode">Play mode</a>.</td></tr>
-    <tr><th scope="row"><code>/proposals</code></th><td><code>/proposals list</code></td><td>Show what TGoat proposes and waits for your answer to do: features set to Suggest, such as Brain.Boosters, the AutoMine production settings, Expeditions.BuildFleet and AutoFarm.BuildBreakers. See <a href="interface.html#ui-proposals">Proposals</a>.</td></tr>
+    <tr><th scope="row"><code>/proposals</code></th><td><code>/proposals list</code></td><td>Show what TGoat proposes and waits for your answer to do: features set to Suggest, such as <span data-paid="orion">IAS, </span>Brain.Boosters, the AutoMine production settings, Expeditions.BuildFleet and AutoFarm.BuildBreakers. See <a href="interface.html#ui-proposals">Proposals</a>.</td></tr>
     <tr><th scope="row"><code>/accept [number]</code></th><td><code>/proposals accept</code></td><td>Do a proposal, or every proposal without a number. TGoat first checks that its reason still holds; if not, it refuses and says why.</td></tr>
     <tr><th scope="row"><code>/recall true|false</code></th><td><code>/settings recall</code></td><td>Turn the recall of fleet-saved fleets on or off.</td></tr>
     <tr><th scope="row"><code>/minexpecargo &lt;number&gt;</code></th><td><code>/settings min-expedition-cargo</code></td><td>Set <code>Expeditions.MinPrimaryToSend</code>.</td></tr>
@@ -149,6 +149,8 @@
     <tr><th scope="row"><code>/getcurrentauction</code></th><td><code>/auction show</code></td><td>Show the current auction.</td></tr>
     <tr><th scope="row"><code>/bidauction [&lt;celestial id&gt; m:1000 c:1000 d:1000]</code></th><td><code>/auction bid</code></td><td>Bid now; the minimum winning bid by default. Sent once, never again after an error. Confirm on Discord.</td></tr>
     <tr><th scope="row"><code>/subscribeauction</code></th><td><code>/auction subscribe</code></td><td>Get notified when the next auction starts.</td></tr>
+    <tr class="sub" data-paid="orion"><th colspan="3" scope="colgroup">IAS (Project Orion)</th></tr>
+    <tr data-paid="orion"><th scope="row"><code>/ias</code></th><td><code>/ias</code></td><td>Show IAS in short: whether it plays, the lithium, the sum of your scanners, each mission with its waves and the rewards waiting, the last scan and the proposals to accept. It asks the game nothing. See <a href="interface.html#orion-play">IAS</a>.</td></tr>
   </tbody>
 </table>
 </div>
@@ -170,7 +172,7 @@
 </section>
 
 <footer>
-  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/commands.html</code> in the project. Build 0.1.0-beta.4 (beta). <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
+  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/commands.html</code> in the project. Build 0.1.0. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
 </footer>
 
 </main>

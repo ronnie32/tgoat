@@ -3,17 +3,165 @@
 All notable changes to TGoat are written here, newest first, for players. The
 format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
-TGoat uses [Semantic Versioning](https://semver.org/) with a pre-release tag:
-`0.1.0-alpha.1` is the first alpha of version 0.1.0. Every build handed out
-bumps that number (`alpha.2`, `alpha.3`, and so on). The alphas added
-features; the betas (`0.1.0-beta.1` onwards) only fix what is there, then
-release candidates (`rc`) lead to 0.1.0.
+TGoat uses [Semantic Versioning](https://semver.org/). 0.1.0 is the first
+stable version. New features come first in alphas of the next version
+(`0.2.0-alpha.1`, `0.2.0-alpha.2`, and so on), then in its final release
+(0.2.0); fixes to a stable version are 0.1.1, 0.1.2 and so on.
 
-**Test builds may change settings and files between versions.** Back up the
-`config/` and `data/` folders before replacing the program. Upgrades between
-test builds are not guaranteed to migrate your files until the first stable
-release. The full guide is [docs/index.html](https://ronnie32.github.io/tgoat/index.html), and its
-[Known limits](https://ronnie32.github.io/tgoat/limits.html#limits) section lists what is missing.
+**Alphas may change settings and files between versions.** Back up the
+`config/` and `data/` folders before replacing the program. The full guide is [docs/index.html](docs/index.html), and its
+[Known limits](docs/limits.html#limits) section lists what is missing.
+
+## [0.2.0-alpha.1] - 2026-12-02
+
+The first alpha of 0.2.0, with IAS: TGoat plays the anomalies of Project
+Orion for you. Alphas bring new features before many players have tried
+them. This alpha holds everything of 0.1.0. A stable version never moves to
+an alpha by itself: set `Update.Channel` to Alpha to follow the alphas.
+
+### Added
+
+- IAS, the Interstellar Anomaly Scanner of Project Orion (off by default,
+  `IAS.Active`): TGoat plays the anomalies of OGame 13.2 for you. It raises the sum of your anomaly
+  scanners to `IAS.AnomalyLevel` (10), one level at a time on the planet
+  whose scanner is lowest (level 1 costs 90 metal, 45 crystal, 15
+  deuterium, each level 1.5 times the one before). Each level built gives at
+  once four hours of its planet's new lithium output, far more than low
+  levels cost; but every claim and scan costs lithium in proportion to your
+  capacity per scanner level, which a higher scanner raises for good, so
+  `IAS.ScannerLithium` (off) raises scanners past the target for that
+  lithium only if you turn it on, up to `IAS.ScannerLithiumMaxLevel` (5). It makes lithium on the
+  planets with a scanner from the food your population does not eat first
+  (100 food a lithium), then metal, deuterium and crystal (3, 1 and 2 a
+  lithium) only to keep `IAS.Lithium.ReserveHours` (6) hours in stock,
+  never from what the Brain keeps. It scans when a discovery slot is free
+  and the lithium also covers the claims to come, values each card in metal
+  against its claims, the fuel and the expected losses (the scan is already
+  paid; a combat counts about half of what its card shows, as measured in
+  game, a delivery all of it), and plays only the best card whose return reaches
+  `IAS.MinReturn` (2). PvE only by default (`IAS.PvP` off). A delivery
+  gets cargo ships only; a combat gets the cheapest fleet that wins every
+  simulated wave with `IAS.CombatMargin` (25%), after a spy when the game
+  hides the waves. In Suggest mode, the default, each mission is proposed
+  to you first. Rewards are claimed wave by wave with lithium, never dark
+  matter, and the lithium for them is kept aside before any new scan. No
+  mission holds through your sleep or a break, except a PvE delivery with
+  `IAS.AllowDuringSleep`. With `IAS.PvP` on, a fleet holding a PvP anomaly
+  is recalled before another player's attack
+  (`IAS.RecallOnThreat`, on): the game gives no alert for that, so TGoat
+  reads the IAS Missions tab every 1 to 5 minutes while it holds one. The
+  IAS page is a scanner console drawn like the map: the last scan's range
+  with an echo for each card and your fleets on their course, a timeline of
+  the next scan and of each mission's waves, then every card with its value,
+  costs, return and fate, the lithium and each planet's conversion, the
+  scanners, the Control Center, and the proposals with **Accept** and
+  **Refuse**. The Map and the command deck draw the anomalies TGoat plays,
+  gold when a reward waits, with the next wave's countdown, and the deck's
+  Events tell each wave and claim. `/ias` sums it up on Telegram and
+  Discord. `Notifications.IASMissions` (on),
+  `Notifications.IASWaves` (off) and `Notifications.IASProblems` (on)
+  choose what you are told. Once a mission unlocks them, it also builds the
+  Control Center, the lowest level first, only when a level pays its cost
+  back within `IAS.ControlCenter.PaybackDays` (60) from what that kind of
+  reward really brought in over the last 14 days (`IAS.ControlCenter.Active`,
+  on). When the game says a mission changed, TGoat reads that mission's row
+  alone, as the game's page does, instead of the whole IAS page.
+  With `IAS.LateDeparture` (off), the fleet leaves later or slower so
+  that a shorter holding step covers it, and the log says the deuterium
+  saved. With `IAS.BuyDiscoverySlot.Active` (off), TGoat buys one more
+  discovery slot when IAS's measured profit pays it back within
+  `IAS.BuyDiscoverySlot.PaybackDays` (30).
+  After a scan with no card worth playing, TGoat scans again soon and
+  waits only after `IAS.EmptyScans` (2) such scans in a row. When the
+  lithium covers only part of a claim, the waves it pays are claimed first,
+  and every source converts at full speed when waiting rewards would be
+  lost. Random ships count at their minimum, in the cheapest ship. A card
+  record learns what each kind of mission really pays and shows it on the
+  IAS page. `IAS.PvPDelivery.Active` (off) plays PvP deliveries alone when
+  their cargo ships are worth at most `IAS.PvPDelivery.MaxFleetShare` (50%)
+  of the reward. See the
+  [guide](docs/interface.html#orion-play).
+- IAS can go back after a dodge. When it recalled a fleet from a PvP
+  anomaly before another player's attack, `IAS.ReturnAfterDodge` (0, off)
+  lets it send a fleet back for the waves left, that many times per anomaly.
+  An attack goes home right after its fight, so the new fleet is timed to
+  land a few seconds after it: no wave is lost when the ships are at hand.
+  It is picked as for a first send, counts only what the waves left pay, and
+  is watched and recalled again if the player attacks again.
+- IAS reads what another player's fleet comes to do on a PvP anomaly, from
+  the picture of its mission on the IAS Missions tab: attack, join it on the
+  same mission as yours, or spy with probes. It recalls your fleet before an
+  attack only, and not before one that lands before your fleet arrives.
+  `IAS.RecallOnJoin` (off) also recalls it for a player who joins.
+- IAS gets ready before an attack. Probes of another player on your
+  anomaly make it read the IAS Missions tab every minute for an hour.
+  `IAS.RecallLead` (0, off) keeps your fleet for a wave that lands before
+  the attack and recalls it that many seconds before the impact, at the
+  second, even if the tab cannot be read then. `IAS.Stand` (off) simulates
+  the fight when the tab shows the attacker's ships, and keeps your fleet
+  when it wins almost every fight and loses less than leaving would cost.
+  The Defender follows these choices.
+- IAS keeps away from PvP danger. It remembers each player who attacks one
+  of your IAS fleets and, for `IAS.PvPRisk.Memory` (7) days, skips PvP
+  anomalies within `IAS.PvPRisk.Range` (30) systems of their planets
+  (`IAS.PvPRisk.Active`, on). The universe's public files add their other
+  planets and drop players gone on vacation or inactive. With
+  `IAS.PvPRisk.Hunters` (0, off), it also skips anomalies with that many
+  stronger active players nearby.
+
+## [0.1.0] - 2026-12-02
+
+The first stable version of TGoat: everything of 0.1.0-beta.4 and the
+changes below.
+
+### Added
+
+- A released build now refuses to run if its program file was changed: the
+  release tool signs each binary with the release key (the same one the
+  updates trust), and TGoat checks that signature at startup. A copy someone
+  patched or rebuilt no longer starts; a genuine build runs as before, and
+  `tgoat version` still shows the release key fingerprint to compare with the
+  guide. A build made for you from source carries no signature and runs
+  normally.
+
+### Changed
+
+- `Notifications.OrionReward` is now `Notifications.IASReward`: IAS
+  (Interstellar Anomaly Scanner) is the name of Project Orion's entry in the
+  game's menu, and TGoat now uses it too, also in its log lines. The notice
+  says "An IAS reward is waiting". The old name still works: TGoat reads it
+  and rewrites your settings files and profiles with the new name when it
+  starts, and shared profile codes with it import as before.
+- When the game ends the session of TGoat's game channel (you log out, or
+  log in again in a browser or the app), TGoat now closes that channel and
+  tries again a few seconds later, as the log line "Game channel closed by
+  the game server" says. Before, the channel stayed open but silent for up to
+  40 minutes, so the features that listen to it fell back to their usual
+  timers. If the game no longer knows the session, the channel waits for
+  TGoat's next login, as before.
+
+### Fixed
+
+- AutoResearch no longer builds the research lab on a planet listed in
+  `Brain.AutoMine.Exclude`. When a research needs that lab, it says to build
+  it by hand. The setting's help now says what the list covers: no mine,
+  storage, facility or lab, a planet entry does not cover its moon, and
+  lifeform buildings, defences and cargo ships have their own lists.
+- `Brain.AutoMine.PrioritizeRobotsAndNanites` now also builds the nanite
+  factory, up to `MaxNaniteFactory`, once the robotics factory is at level 10
+  and Computer Technology 10 allows it. It stopped at the
+  robotics factory, so the option did nothing on developed planets. The
+  robotics factory no longer waits for the shipyard to be idle; only the
+  nanite factory does, as in the game.
+- The web interface links to the guide (**Guide** in the top bar).
+- `Brain.AutoRepatriate.BedtimeShare` help says it is about the last
+  repatriation flight before sleep, not the fleet-save.
+- The login no longer warns that the server runs a newer OGame than TGoat
+  knows. Every server runs OGame 13.2.0 since Project Orion, and TGoat reads
+  its pages: it is now the version TGoat is checked against.
+- The NPC fleet that brings a claimed anomaly reward home (mission 20,
+  "Anomaly Reward Delivery") is now known: TGoat no longer notes it as an
+  unknown mission in the event list.
 
 ## [0.1.0-beta.4] - 2026-12-01
 
@@ -122,7 +270,7 @@ First beta: from now on, only fixes until 0.1.0.
   then open the link or scan its QR code and tap Start. TGoat saves the chat.
   The link works once, for 10 minutes. The token alone now starts the bot,
   which waits for its link; typing the chat ID still works. The guide has a
-  new [Telegram section](https://ronnie32.github.io/tgoat/discord.html#telegram-bot).
+  new [Telegram section](docs/discord.html#telegram-bot).
 - At login TGoat logs the OGame version the server runs ("Game server runs
   OGame 13.1.1"), with a warning at each login when the server runs a newer
   OGame than the one TGoat was checked against.
@@ -723,13 +871,13 @@ Expect bugs, and try it on a secondary account first.
   computer** button: sign in on your own computer for a TGoat that runs on a
   server (VPS). Its traffic leaves through the server, and the command checks
   the address and the browser before it takes the code. See
-  [TGoat on another computer](https://ronnie32.github.io/tgoat/start.html#remote-login).
+  [TGoat on another computer](docs/start.html#remote-login).
 - Setting `LoginBrowser`: `Auto` (default) or the full path of the browser
   that opens for the sign-in.
 - Setting `WebUI.AllowedHosts`: extra host names the web interface answers to.
   TGoat now answers only `localhost`, IP addresses and the names it knows, and
   refuses any other with a 403 (see
-  [Reaching TGoat by a name](https://ronnie32.github.io/tgoat/start.html#reverse-proxy)).
+  [Reaching TGoat by a name](docs/start.html#reverse-proxy)).
 - Updates from GitHub: TGoat checks the releases of ronnie32/tgoat a few
   minutes after it starts, then about every 6 hours, and tells you once about
   each new version, in the web interface, on Telegram and on Discord. The
@@ -746,7 +894,7 @@ Expect bugs, and try it on a secondary account first.
   no link preview. If a new version fails
   to start twice in a row, the previous one comes back by itself.
   `tgoat version` prints the fingerprint of the release key. See
-  [Updates](https://ronnie32.github.io/tgoat/start.html#updates).
+  [Updates](docs/start.html#updates).
 - Setup assistant: a few questions (six at most, each already filled in from
   your account with the reason), then a plan of settings grouped by theme,
   each with a reason built from your account's numbers. Open it from the Map
@@ -951,7 +1099,7 @@ Expect bugs, and try it on a secondary account first.
 - The offer of the day reports and notifies the item and its rarity.
 - New report reasons: `slots_reserved` when free fleet slots are kept for
   higher-priority features, and one per new case (see the guide's
-  [reason codes](https://ronnie32.github.io/tgoat/interface.html#ui-reasons)).
+  [reason codes](docs/interface.html#ui-reasons)).
 - A play mode switch, `Mode`: Human (default, the same rhythm as before),
   RAGE or Custom. RAGE drops every delay kept only for discretion: reactions
   and pauses of 1 to 3 seconds, no waves, checks ten times as often, pages
@@ -1042,7 +1190,8 @@ Expect bugs, and try it on a secondary account first.
   TGoat does not know in a production queue, such as the Interstellar Anomaly
   Scanner, no longer hides the queue. One notification tells you when an Orion
   reward waits to be claimed in the game within the hour
-  (`Notifications.OrionReward`, on by default). TGoat sees it only when it
+  (`Notifications.OrionReward`, on by default, now `Notifications.IASReward`).
+  TGoat sees it only when it
   loads a full page, so not at night with `Defender.NightWatch` on `OnAlert`.
   The mark it reads comes from the game's script and has not yet been seen on
   a real Orion page.
@@ -1095,7 +1244,7 @@ Expect bugs, and try it on a secondary account first.
 - Settings: many defaults changed after the November reviews (payback 60
   days, storage caps 20, intervals, jump gate threshold, expeditions per
   origin). The full list is in the guide's
-  [changed defaults](https://ronnie32.github.io/tgoat/from-tbot.html#defaults).
+  [changed defaults](docs/from-tbot.html#defaults).
 - Importing TBot settings: a value equal to TBot's old default now takes
   TGoat's new default, with one report line each. This includes the
   expedition minimum and reserve (1000 and 10000 ships), the lifeform research
