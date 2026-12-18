@@ -32,7 +32,7 @@
     </ul>
   </nav>
   <aside class="alpha-banner" role="note" aria-label="Warning">
-    <p><strong>TGoat 0.1.0.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
+    <p><strong>TGoat 0.2.0.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
   </aside>
 </div>
 
@@ -153,7 +153,7 @@
   <li><strong>Sleep for…</strong> puts the instance to sleep now, for 30 minutes to 8 hours. <strong>Wake up</strong> ends it.</li>
   <li><strong>Profile…</strong> loads a profile, or resets to the instance's own settings.</li>
   <li><strong>Reload settings</strong> reads the settings files now. TGoat already does it when a file changes.</li>
-  <li><strong>Features</strong> lists each feature with its state and the countdown to its next pass. Click one to open its panel, or to <a href="#feature-switch">turn it on or off</a>.</li>
+  <li><strong>Features</strong> lists each feature with its state and the countdown to its next pass, in the usual order, by state or by next pass (the list above it). Click one to open its panel, or to <a href="#feature-switch">turn it on or off</a>.</li>
   <li>When a research runs, a line names it with its countdown. Click the name to see why TGoat chose it.</li>
 </ul>
 <details>
@@ -203,7 +203,7 @@
     A moon shows what the last reading of the empire found on it.</li>
   <li><strong>A fleet</strong>: its <strong>Schedule</strong>, ships, cargo and the feature that sent it. <strong>Board this fleet</strong> follows it in 3D.</li>
   <li><strong>An attack</strong>: the countdown, the attacker, the Defender's decision and the attacking fleet.</li>
-  <li><strong>A feature</strong>: its <strong>Last pass</strong> with the reason code, a <strong>Turn on now</strong> or <strong>Turn off now</strong> button, and <strong>Open its settings</strong>.</li>
+  <li><strong>A feature</strong>: its <strong>Last pass</strong> with the reason code, a <strong>Turn on now</strong> or <strong>Turn off now</strong> button, <strong>Open its settings</strong> and <strong>Open its logs</strong>, which shows only that feature's lines.</li>
   <li><strong>An AutoFarm target</strong>: its state, the reason and its last report.</li>
 </ul>
 </details>
@@ -215,7 +215,7 @@
 <p>You can turn a feature on or off while TGoat runs, whatever its <code>Active</code> setting says. The settings files do not change.</p>
 <ol>
   <li>Click the feature in the instance panel of the Map, or in the list of the Deck.</li>
-  <li>Pick how long in the duration list: <em>until I undo it</em>, <em>for 1 hour</em>, <em>4 hours</em> or <em>24 hours</em>.</li>
+  <li>Pick how long in the duration list: <em>until I undo it</em>, <em>for 1 hour</em>, <em>4 hours</em>, <em>24 hours</em>, or <em>for a time I choose</em>, then a number of minutes, hours or days.</li>
   <li>Click <strong>Turn on now</strong> or <strong>Turn off now</strong>.</li>
   <li>To go back, click <strong>Follow the setting</strong>.</li>
 </ol>
@@ -284,7 +284,7 @@
 <ul>
   <li>Drag to move. Use the wheel or double-click to zoom. <strong>Fit</strong> (<kbd>0</kbd>) shows the whole universe.</li>
   <li><strong>Fleets</strong> (<kbd>F</kbd>), <strong>Works</strong> (<kbd>W</kbd>) and <strong>AutoFarm</strong> (<kbd>T</kbd>) show or hide the routes, the construction rings and the AutoFarm layer.</li>
-  <li><strong>Index</strong> (<kbd>I</kbd>) lists attacks, bodies and fleets as text. Click a line to show it.</li>
+  <li><strong>Index</strong> (<kbd>I</kbd>) lists attacks, bodies and fleets as text, each list folding on its title. Click a line to show it.</li>
   <li>To find a planet, press <kbd>Ctrl</kbd> <kbd>K</kbd> and type its name.</li>
   <li>Bookmark the page to come back to the same planet or fleet.</li>
 </ul>
@@ -840,7 +840,7 @@
     <tr><th scope="row"><code>galaxy_entry_unknown</code>, <code>galaxy_new_field</code>, <code>galaxy_mostly_unknown</code></th><td>Game</td><td>The galaxy view shows a position TGoat cannot read, never targeted; a new field TGoat ignores; or mostly unknown positions, the page may have changed.</td></tr>
     <tr><th scope="row"><code>account_outlaw</code></th><td>Game</td><td>The galaxy view marks your account as an outlaw (o): for up to 7 days every player can attack it. Said once while it lasts, and once when it ends.</td></tr>
     <tr><th scope="row"><code>server_version_unknown</code></th><td>Game</td><td>The game pages do not say which OGame version the server runs: TGoat reads them as OGame 13.2.0, the version it was checked against. Said once; report it if something looks wrong.</td></tr>
-    <tr><th scope="row"><code>server_version_newer</code></th><td>Game</td><td>The server runs a newer OGame than 13.2.0, the version TGoat was checked against: some pages may be misread. Said once per version at login: a warning for a new major or minor version (14.0, 13.3), an information line for a new patch (13.2.1). Report it if something looks wrong.</td></tr>
+    <tr><th scope="row"><code>server_version_newer</code></th><td>Game</td><td>The server runs a newer OGame than 13.2.1, the version TGoat was checked against: some pages may be misread. Said once per version at login: a warning for a new major or minor version (14.0, 13.3), an information line for a new patch (13.2.2). Report it if something looks wrong.</td></tr>
     <tr><th scope="row"><code>unknown_building_icon</code></th><td>Game</td><td>A build queue shows a building TGoat cannot read: the queue counts as busy.</td></tr>
     <tr><th scope="row"><code>no_token</code>, <code>start_failed</code></th><td>Discord bot</td><td><code>DiscordBot.Token</code> is empty; or the bot could not start.</td></tr>
     <tr><th scope="row"><code>token_rejected</code></th><td>Discord bot</td><td>Discord refused the token, at start-up or later: copy it again from the developer portal.</td></tr>
@@ -995,7 +995,7 @@
   <li><strong>Create your password</strong> appears while no password exists. It asks for the <strong>setup code</strong> that TGoat wrote in its console and log file when it started (once, for 10 minutes), or shows the command to run on that computer instead: <code>tgoat webui password</code>.</li>
   <li>After 5 wrong tries, the page says how long to wait before the next one.</li>
 </ul>
-<p>The OGame page opens the game proxy with a one-time ticket, so the game needs no second sign-in; it opens the game of that account only. Signing out closes the game and the live updates too.</p>
+<p>The OGame page opens the game proxy with a one-time ticket, so the game needs no second sign-in; it opens the game of that account only. Signing out closes the game and the live updates too. A game tab that lost its ticket (TGoat restarted, 12 hours without a click, the browser reopened its tabs) comes back to the OGame page, which opens the same game page again.</p>
 
 <h3 id="ui-shell">On every page</h3>
 <h4>The top bar</h4>
@@ -1079,7 +1079,7 @@
 </section>
 
 <footer>
-  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/interface.html</code> in the project. Build 0.1.0. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
+  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/interface.html</code> in the project. Build 0.2.0. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
 </footer>
 
 </main>

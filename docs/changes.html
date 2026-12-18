@@ -32,7 +32,7 @@
     </ul>
   </nav>
   <aside class="alpha-banner" role="note" aria-label="Warning">
-    <p><strong>TGoat 0.1.0.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
+    <p><strong>TGoat 0.2.0.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
   </aside>
 </div>
 
@@ -154,7 +154,7 @@
   <thead><tr><th scope="col">Topic</th><th scope="col">Before: TBot 3.6</th><th scope="col">Now: TGoat</th></tr></thead>
   <tbody>
     <tr><th scope="row">Bedtime and wake-up time</th><td>Fixed, which made the absence pattern easy to spot.</td><td>Shifted each day by up to <code>SleepMode.RandomMinutes</code> (15 min by default).</td></tr>
-    <tr><th scope="row">Waiting for fleets to return (<code>PreventIfThereAreFleets</code>)</th><td>The other features kept sending fleets, and each send pushed sleep back again.</td><td>No new sends while waiting.</td></tr>
+    <tr><th scope="row">Waiting for fleets to return (<code>PreventIfThereAreFleets</code>)</th><td>The other features kept sending fleets, and each send pushed sleep back again.</td><td>No new sends while waiting. It waits at most <code>SleepMode.MaxFleetWait</code> (60 min): a fleet that lands later lands during the sleep, watched by the Defender.</td></tr>
     <tr><th scope="row">Jump gate</th><td>Kept running during ghost sleep and the wait.</td><td>Paused along with the other features that send fleets.</td></tr>
     <tr><th scope="row"><code>AutoFleetSave.OnlyMoons</code></th><td>True by default: planet fleets stayed in place at night.</td><td>False by default: the bedtime fleet-save also leaves from planets.</td></tr>
     <tr><th scope="row">Defender</th><td>Stopped.</td><td>Keeps watch (see <a href="#defender">Defender</a>).</td></tr>
@@ -164,7 +164,7 @@
     <tr><th scope="row">Breaks during the day (option <code>SleepMode.Breaks.Active</code>, off by default)</th><td>The account stayed active all day.</td><td>1 to 2 breaks a day, 30 to 90 min each, at random times, more than 2 h from waking up and from bedtime. No fleet sent, no queue restarted. The Defender keeps watch, and Harvest still collects a field left by an attack on your celestials. The offer of the day is not bought during a break. Afterwards the features start again one by one. A reconnection does not end a break.</td></tr>
     <tr><th scope="row">Defender during a break (option <code>SleepMode.Breaks.DefenderAtSleepPace</code>, off by default)</th><td>—</td><td>It watches as at night (<code>Defender.NightWatch</code>, on alert by default) instead of at its day pace.</td></tr>
     <tr><th scope="row">Restart at wake-up</th><td>Every feature started again within 2 min, always in the same order.</td><td>Each starts again after its own reaction delay (about 3 min, sometimes up to 1 h); the Defender checks at once.</td></tr>
-    <tr><th scope="row">Night round (option <code>Expeditions.NightRound</code>, off by default)</th><td>Expedition slots emptied before bedtime, and the cargo ships stayed home at night.</td><td>10 to 40 min before bedtime, every free slot leaves to come back 5 to 30 min after the wake-up, or before it with <code>Expeditions.NightRoundReturn</code> BeforeWake. It flies at the slowest speed that does it with 1 h of holding; only when even the slowest speed is too short does it hold longer (whole hours, at most your Astrophysics level). A delay event grows with the holding time, and holding burns deuterium. Needs sleep mode.</td></tr>
+    <tr><th scope="row">Night round (option <code>Expeditions.NightRound</code>, off by default)</th><td>Expedition slots emptied before bedtime, and the cargo ships stayed home at night.</td><td>10 to 40 min before bedtime, every free slot leaves to come back 5 to 30 min after the wake-up, or before it with <code>Expeditions.NightRoundReturn</code> BeforeWake. It flies at the slowest speed that does it with 1 h of holding; only when even the slowest speed is too short does it hold longer (whole hours, at most your Astrophysics level). A delay event grows with the holding time, and holding burns deuterium. Needs sleep mode. Near the bedtime, the sends follow each other faster so that the whole round leaves before the sleep.</td></tr>
     <tr><th scope="row">Expedition that would come back during sleep</th><td>Stopped the worker until it was restarted.</td><td>The worker waits for the wake-up, or for the night round.</td></tr>
     <tr><th scope="row">Evening repatriation</th><td>Stopped as soon as a return would fall during sleep.</td><td>See <a href="#fbf-brain-repatriation-cargo-ships-defences-offer">Brain: repatriation, cargo ships, defences, offer</a>.</td></tr>
   </tbody>
@@ -313,7 +313,7 @@
     <tr><th scope="row">During a build</th><td>The production stored during a 30 to 70 h build (0.5 to 1.2 M) counted as surplus: repatriated, then shipped back when the build ended.</td><td>The queue keeps the build that follows, chosen with the running level, until the build ends; lifeforms may still spend that stock. During a build, each Brain queue keeps the build that follows from its first pass after login, and keeps it when an order of ships beside the build fails.</td></tr>
     <tr><th scope="row">A build's deuterium</th><td>A Brain build could spend the fleet-save fuel.</td><td>It leaves the fuel for a fleet-save of the celestial's ships, like the other spending.</td></tr>
     <tr><th scope="row">A moon build</th><td>The deuterium floor was kept twice (the build's reserve and repatriation).</td><td>Required to start, never reserved: one floor.</td></tr>
-    <tr><th scope="row">Supply flights</th><td>Every origin read; a transport even for a 30,000 housing level; 1 M deuterium kept on every origin.</td><td>Only possible origins read. A transport if it saves <code>MinHoursSaved</code> (1 h) or a quarter of the wait, for a purchase that pays back or unlocks something. A planet origin gives its surplus, with no fixed floor. No supply flight goes to a celestial under attack.</td></tr>
+    <tr><th scope="row">Supply flights</th><td>Every origin read; a transport even for a 30,000 housing level; 1 M deuterium kept on every origin.</td><td>Only possible origins read. A transport if it saves <code>MinHoursSaved</code> (1 h) or a quarter of the wait, for a purchase that pays back or unlocks something. A planet origin gives its surplus, with no fixed floor. No supply flight goes to a celestial under attack. <code>Brain.Transports.SupplyAll</code> (off) also supplies the purchases that bring nothing back.</td></tr>
     <tr><th scope="row">Transports</th><td>Small cargo ships; <code>MinimumResourcesToSend</code> was both the origin's stock and the smallest shipment.</td><td>Large cargo ships. <code>MinimumResourcesToSend</code>: the origin's stock only; <code>MinimumShipment</code> (0): the smallest shipment.</td></tr>
     <tr><th scope="row"><code>SendToTheMoonIfPossible</code></th><td>Delivered to the moon, nothing more.</td><td>The moon brings the resources down to the planet; used as a relay only if its cargo ships can do it.</td></tr>
     <tr><th scope="row">Solar satellites and crawlers</th><td>Ordered with nothing said.</td><td>The report gives their value and the debris (about 30%) a raid would get. None is ordered on a celestial under attack, nor while the shipyard or the nanite factory is being upgraded, which the game refuses.</td></tr>
@@ -439,7 +439,7 @@
     <tr><th scope="row">Automatic origin (no <code>Expeditions.Origin</code> set)</th><td>Any planet before any moon, even an empty one.</td><td>The celestial that lines up the largest expedition, a moon on a tie. A planet set as origin gets an information line (phalanx).</td></tr>
     <tr><th scope="row">Pace (TBot settings removed)</th><td>Each return re-sent 30 s to 5 min later (<code>Min/MaxWaitNextRound</code>).</td><td>Each free slot re-sent at the next check, after the reaction delay of the <code>Mode</code>. With <code>Pace.Waves</code> (off by default), waves: once a third of the slots are free (<code>MinFreeSlotsForWave</code>) or the first free slot has waited 20 to 60 min. At start-up, every free slot leaves.</td></tr>
     <tr><th scope="row">Wake-ups and reads</th><td>Research read on every pass; a pass every 4 to 6 min when nothing could leave.</td><td>Astrophysics from the cache. Woken by an expedition return, or by ships coming back to an origin (30 to 60 min at most). With the automatic origin and nothing able to leave, only celestials where ships may have arrived are read again (a fleet landed or came back, a shipyard at work for 3 h, or 6 h without a read), instead of every celestial every 3 h.</td></tr>
-    <tr><th scope="row">Size</th><td>Cargo for 100% of the largest find.</td><td>For <code>CargoShare</code> (75%) of that find.</td></tr>
+    <tr><th scope="row">Size</th><td>Cargo for 100% of the largest find.</td><td>For <code>CargoShare</code> (75%) of that find. An active expedition resource booster (an item, 10 to 40%) adds its share.</td></tr>
     <tr><th scope="row">Doubled find</th><td>The cargo was sized for a doubled find on every fleet, with a pathfinder or not.</td><td>The doubling counts only with a pathfinder in the fleet. Without one, about half as many large cargo ships are sent.</td></tr>
     <tr><th scope="row">Escort (<code>Expeditions.Escort</code>)</th><td>A combat ship always joined large expeditions.</td><td>Unchanged by default (<code>Strongest</code>); <code>None</code> sends none.</td></tr>
     <tr><th scope="row">Sharing a wave</th><td>The first took the whole fleet: 40, 40, 20, nothing for 100 large cargo ships and 4 slots.</td><td>The main ships are shared, 25 each, across several origins too.</td></tr>
@@ -724,7 +724,7 @@
     <tr><th scope="row">Deploy and Switch</th><td>Announced success even when it failed.</td><td>Report the real result.</td></tr>
     <tr><th scope="row"><code>/build</code></th><td>Did not work for defences.</td><td>Works for defences.</td></tr>
     <tr><th scope="row"><code>/wakeup</code> on an awake instance, <code>/cancelghostsleep</code> with nothing to cancel</th><td>An error.</td><td>A plain answer.</td></tr>
-    <tr><th scope="row"><code>/ping</code></th><td>No version.</td><td>Answers "Pong, TGoat 0.1.0". The regular sign of life also gives the version.</td></tr>
+    <tr><th scope="row"><code>/ping</code></th><td>No version.</td><td>Answers "Pong, TGoat 0.2.0". The regular sign of life also gives the version.</td></tr>
     <tr><th scope="row">Discord webhook (<code>DiscordWebhook.Active</code>)</th><td>—</td><td>Posts as "TGoat" unless you set <code>DiscordWebhook.Username</code>.</td></tr>
     <tr><th scope="row">Discord bot</th><td>None.</td><td>Every Telegram command. See <a href="discord.html#discord">Discord bot</a>.</td></tr>
   </tbody>
@@ -842,7 +842,7 @@
     <tr><th scope="row">Target check and fleet send</th><td>Every hidden field of the dispatch page was posted, with fields the page never sends.</td><td>Exactly the fields the game's page sends (OGame 13.1).</td></tr>
     <tr><th scope="row">Loot priorities</th><td>Metal 1, crystal 2, deuterium 3, and the page's food priority left at 1: two priorities at 1, which the page never sends.</td><td>Metal 1, crystal 2, deuterium 3, food 4.</td></tr>
     <tr><th scope="row">Recall request</th><td>One request (GET); an unreadable answer counted as a recall.</td><td>The OGame 13.1 page's request (POST), sent once; refused or unreadable, the fleet list is read again, and the error says the fleet was NOT recalled, unless it is already flying back.</td></tr>
-    <tr><th scope="row">Server version</th><td>Never read.</td><td>Read at login from the game's pages and logged ("Game server runs OGame 13.2.0"); a warning when the server runs a newer OGame than the one TGoat was checked against (<code>server_version_newer</code>), or does not say (<code>server_version_unknown</code>).</td></tr>
+    <tr><th scope="row">Server version</th><td>Never read.</td><td>Read at login from the game's pages and logged ("Game server runs OGame 13.2.1"); a warning when the server runs a newer OGame than the one TGoat was checked against (<code>server_version_newer</code>), or does not say (<code>server_version_unknown</code>).</td></tr>
     <tr><th scope="row">A build the game does not offer</th><td>The order was sent anyway and the game refused it: two requests, and an order no player can click (the page shows no button).</td><td>TGoat reads the item's status on the build page it opens anyway for the order's token: an item the page greys out is not ordered (<code>build_not_offered</code>, with the game's own reason, such as "Not enough resources!"). One request instead of two. A facility is ordered from the Facilities page, where a player builds it.</td></tr>
   </tbody>
 </table>
@@ -894,7 +894,7 @@
 </section>
 
 <footer>
-  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/changes.html</code> in the project. Build 0.1.0. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
+  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/changes.html</code> in the project. Build 0.2.0. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
 </footer>
 
 </main>

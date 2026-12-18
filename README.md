@@ -6,9 +6,7 @@ TGoat is a bot that plays your OGame accounts. It is the successor of TBot 3.6 a
 
 **Read the guide: [ronnie32.github.io/tgoat](https://ronnie32.github.io/tgoat/)**
 
-> **Stable: `0.1.0`.** Back up `config/` and `data/` before each update. Using a bot breaks OGame's rules (Gameforge's terms of use): your account can be banned. Use it at your own risk, ideally on a secondary account, and start with every feature off.
->
-> **Alpha: `0.2.0-alpha.1`**, with IAS, the anomalies of Project Orion. Alphas get new features first and are less tested. A stable version never moves to an alpha by itself: set `Update.Channel` to Alpha to follow them.
+> **Stable: `0.2.0`**, with IAS, the anomalies of Project Orion. Back up `config/` and `data/` before each update. Using a bot breaks OGame's rules (Gameforge's terms of use): your account can be banned. Use it at your own risk, ideally on a secondary account, and start with every feature off.
 
 ## What it does
 

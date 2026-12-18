@@ -12,6 +12,82 @@ stable version. New features come first in alphas of the next version
 `config/` and `data/` folders before replacing the program. The full guide is [docs/index.html](docs/index.html), and its
 [Known limits](docs/limits.html#limits) section lists what is missing.
 
+## [0.2.0] - 2026-12-18
+
+TGoat 0.2.0 plays IAS, the anomalies of Project Orion (every IAS entry of
+0.2.0-alpha.1 below, now in the stable version), with the fixes and changes
+below.
+
+### Added
+
+- IAS, the Interstellar Anomaly Scanner of Project Orion, leaves the alpha:
+  scanners, lithium, card choice, deliveries and combats, claims wave by
+  wave, the defence of PvP anomalies (recall, going back after a dodge,
+  recall at the last moment, staying to fight) and the PvP danger. Off by
+  default (`IAS.Active`). See [IAS](docs/interface.html#orion-play).
+- `Brain.Transports.SupplyAll` (off) also supplies the purchases that
+  neither pay back nor unlock anything (a building or research chosen when
+  nothing pays more, housing), for accounts that play for achievements.
+- `SleepMode.MaxFleetWait` (60 min): the bedtime waits at most this long for
+  fleets in flight; a fleet that lands later lands during the sleep, watched
+  by the Defender. It used to delay the sleep by hours.
+- Expeditions take an active expedition resource booster (an item, 10 to
+  40%) into account: the fleet is as large as the find needs, 7,205 large
+  cargo ships instead of 5,147 with 40%.
+- Turning a feature on or off from its panel can last a time you choose
+  (minutes, hours or days), besides 1, 4 and 24 hours.
+- The feature list of the map sorts by state or by next pass, each list of
+  the map's Index folds on its title, and a feature's panel opens its logs.
+- `IAS.ClaimAtEnd` (off) claims the rewards of a mission all at once after
+  its last wave instead of wave by wave.
+- `Brain.AutoMine.MinShipyard` and `Brain.AutoMine.MinResearchLab` (0) raise
+  the shipyard and the research lab of every planet to a level even when
+  nothing needs them yet, when a level costs less than the next mine.
+- `Brain.AutoResearch.KeepCombatAndDrives` (0) keeps the combat and drive
+  technologies within that many levels of your highest economy research.
+- `Brain.Boosters.UseSpareStock` (on): with a booster for every planet that
+  gains from it, a storage that will soon be full no longer holds one back.
+  With a large stock, boosters were left in the inventory.
+
+### Changed
+
+- The fleet-save no longer tries the Spy mission with a fleet that holds
+  anything but espionage probes, and probes on it carry nothing: since 8
+  December 2026 the game sends only probes on espionage, without
+  resources. `SleepMode.AutoFleetSave.DefaultMission` and
+  `Defender.Autofleet.DefaultMission` say so.
+- A tab of the game proxy left without its sign-in (TGoat restarted, 12 hours
+  without a click, the browser reopened its tabs) goes back to the OGame page
+  of the interface, which opens the same game page again, instead of showing
+  a raw error.
+- The night round of expeditions speeds up its sends near the bedtime so
+  that the whole round leaves before the sleep.
+- IAS combats leave at home the ship types too slow to arrive before the
+  first wave instead of giving up the planet or moon.
+- When the next housing level waits for the population to fill its living
+  space, the lifeform line says so and names
+  `Brain.LifeformAutoMine.BuildNonEconomic`, which builds housing and food up
+  to their maximum without waiting.
+- TGoat is checked against OGame 13.2.1, the version every server runs since
+  8 December 2026: the login no longer warns that the server is newer than
+  13.2.0.
+- AutoMine's "Started" line now says how fast the next level of each mine
+  pays back, or what keeps it out (its maximum, a storage too small): you
+  see why a mine is chosen and why the others are not.
+
+### Fixed
+
+- `Brain.AutoMine.PrioritizeRobotsAndNanites` comes before a storage that has
+  become too small: planets with nanites at 2 built their storage first.
+- AutoMine builds the deuterium synthesizer when the fusion reactor burns
+  more deuterium than the planet makes. It kept raising metal and crystal
+  while the game warned that the reactor lacked deuterium.
+- The Defender no longer retries a failed fleet-save at every check, which
+  sent the player's game tab back to the attacked planet again and again: it
+  waits 2 minutes (less close to the impact), and in manual mode it leaves
+  the save to you. A planet with espionage probes alone, or below
+  `Defender.IgnoreAttackIfIHave` when it is read again, is not saved.
+
 ## [0.2.0-alpha.1] - 2026-12-02
 
 The first alpha of 0.2.0, with IAS: TGoat plays the anomalies of Project
