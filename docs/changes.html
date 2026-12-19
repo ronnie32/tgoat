@@ -32,7 +32,7 @@
     </ul>
   </nav>
   <aside class="alpha-banner" role="note" aria-label="Warning">
-    <p><strong>TGoat 0.2.0.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
+    <p><strong>TGoat 0.2.1.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
   </aside>
 </div>
 
@@ -85,7 +85,7 @@
 <h2 id="every">Every change from TBot 3.6</h2>
 <aside class="in-short" aria-label="In short">
 <ul>
-  <li>Every difference between TBot 3.6 and TGoat that a player can notice: <span data-count="rows">389</span> rows in <span data-count="features">32</span> features.</li>
+  <li>Every difference between TBot 3.6 and TGoat that a player can notice: <span data-count="rows">391</span> rows in <span data-count="features">32</span> features.</li>
   <li>Each row gives a topic, what TBot did and what TGoat does now.</li>
   <li>Type a few words in the filter to keep only the rows that contain them.</li>
   <li>For the short version, read <a href="from-tbot.html">What changes for you</a>.</li>
@@ -97,7 +97,7 @@
   <label for="change-filter-input" style="display:block;font-weight:600;margin-bottom:.35rem">Filter the rows</label>
   <input id="change-filter-input" type="search" autocomplete="off" spellcheck="false" placeholder="for example: deuterium, fleet-save, MinFields" aria-describedby="change-filter-status" style="box-sizing:border-box;width:100%;max-width:30rem;font:inherit;padding:.5rem .7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)">
   <button type="button" id="change-filter-all" style="font:inherit;margin:.5rem 0 0;padding:.4rem .8rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer">Open all</button>
-  <p id="change-filter-status" aria-live="polite" style="margin:.5rem 0 0;color:var(--muted)">Showing all <span data-count="rows">389</span> rows. Every word you type must appear in a row.</p>
+  <p id="change-filter-status" aria-live="polite" style="margin:.5rem 0 0;color:var(--muted)">Showing all <span data-count="rows">391</span> rows. Every word you type must appear in a row.</p>
 </div>
 <p>"Before" is what TBot 3.6 did. "Now" is what TGoat does. A dash means the behaviour did not exist.</p>
 
@@ -147,13 +147,14 @@
 <p>The Defender's game requests go first, with no wait: see <a href="#requests">Game requests</a>.</p>
 </details>
 <details class="feature" id="fbf-sleep-mode">
-<summary id="sleep">Sleep mode (14)</summary>
+<summary id="sleep">Sleep mode (15)</summary>
 <div class="table-wrap" role="region" aria-label="Sleep mode, before and now" tabindex="0">
 <table class="bn">
   <caption class="sr-only">Sleep mode: TBot 3.6 compared with TGoat</caption>
   <thead><tr><th scope="col">Topic</th><th scope="col">Before: TBot 3.6</th><th scope="col">Now: TGoat</th></tr></thead>
   <tbody>
     <tr><th scope="row">Bedtime and wake-up time</th><td>Fixed, which made the absence pattern easy to spot.</td><td>Shifted each day by up to <code>SleepMode.RandomMinutes</code> (15 min by default).</td></tr>
+    <tr><th scope="row">Days of the week</th><td>The same hours every day.</td><td><code>SleepMode.Schedule</code> gives a day its own hours: several windows, a nap, a whole weekend, or no sleep at all.</td></tr>
     <tr><th scope="row">Waiting for fleets to return (<code>PreventIfThereAreFleets</code>)</th><td>The other features kept sending fleets, and each send pushed sleep back again.</td><td>No new sends while waiting. It waits at most <code>SleepMode.MaxFleetWait</code> (60 min): a fleet that lands later lands during the sleep, watched by the Defender.</td></tr>
     <tr><th scope="row">Jump gate</th><td>Kept running during ghost sleep and the wait.</td><td>Paused along with the other features that send fleets.</td></tr>
     <tr><th scope="row"><code>AutoFleetSave.OnlyMoons</code></th><td>True by default: planet fleets stayed in place at night.</td><td>False by default: the bedtime fleet-save also leaves from planets.</td></tr>
@@ -211,7 +212,7 @@
 <p>AutoFarm needs far fewer requests too: one per probe through the galaxy view (a 30-probe pass: 309 requests → 40), one per inbox page to delete read reports (15 reports: 47 requests → 19), only the departure moon's stock before each attack, and every page of espionage messages is read. See <a href="#autofarm">AutoFarm</a>.</p>
 </details>
 <details class="feature" id="fbf-autofarm">
-<summary id="autofarm">AutoFarm (49)</summary>
+<summary id="autofarm">AutoFarm (50)</summary>
 <div class="table-wrap" role="region" aria-label="AutoFarm, before and now" tabindex="0">
 <table class="bn">
   <caption class="sr-only">AutoFarm: TBot 3.6 compared with TGoat</caption>
@@ -268,6 +269,7 @@
     <tr><th scope="row">Pauses between dispatches</th><td>0 to 5 s between probes, none between attacks.</td><td>Variable pauses with occasional longer breaks; variable batch size. Probe building: 10 minutes at most.</td></tr>
     <tr><th scope="row">Reads before each attack</th><td>The fleets, then the ships, resources and lifeform bonuses of every origin.</td><td>Origins, fleets and research read once per pass, then kept up to date from its own sends; before each attack only the departure moon's stock is read again, then the game's dispatch pages. Its ships are read again only when another feature or the jump gate took some from that moon.</td></tr>
     <tr><th scope="row">Delay between passes</th><td>Uniform, 30 to 60 min.</td><td>Follows game events: the arrival of its probes, and their return when every fleet slot carries probes, to go on with the batch; with nothing to do, ×2 then ×4 (<code>nothing_to_do</code>).</td></tr>
+    <tr><th scope="row">When attacks leave</th><td>After each batch of probes.</td><td>The same, or after the whole scan with <code>AutoFarm.AttackAfterScan</code> (off): the best targets of the scan first, the good ones probed again when their report got old.</td></tr>
     <tr><th scope="row">End of scan</th><td><code>StopAfterFullScan</code> true: stopped after one cycle.</td><td>False by default: AutoFarm slows down instead of stopping.</td></tr>
     <tr><th scope="row">Slot counting</th><td>By mission: every attack counted for AutoFarm, its probes nowhere; <code>MaxSlots</code> reserved even when idle.</td><td>By sending feature; an idle AutoFarm reserves only its fleets in flight.</td></tr>
     <tr><th scope="row">Game's attack limit (bash limit)</th><td>Ignored: the attack was sent anyway.</td><td>Not sent, with the reason; never forced past the limit. AutoFarm sets the position aside for 24 h (<code>bash_limit_reached</code>), even with <code>AutoFarm.Blacklist.Active</code> off (2026-11-20).</td></tr>
@@ -724,7 +726,7 @@
     <tr><th scope="row">Deploy and Switch</th><td>Announced success even when it failed.</td><td>Report the real result.</td></tr>
     <tr><th scope="row"><code>/build</code></th><td>Did not work for defences.</td><td>Works for defences.</td></tr>
     <tr><th scope="row"><code>/wakeup</code> on an awake instance, <code>/cancelghostsleep</code> with nothing to cancel</th><td>An error.</td><td>A plain answer.</td></tr>
-    <tr><th scope="row"><code>/ping</code></th><td>No version.</td><td>Answers "Pong, TGoat 0.2.0". The regular sign of life also gives the version.</td></tr>
+    <tr><th scope="row"><code>/ping</code></th><td>No version.</td><td>Answers "Pong, TGoat 0.2.1". The regular sign of life also gives the version.</td></tr>
     <tr><th scope="row">Discord webhook (<code>DiscordWebhook.Active</code>)</th><td>—</td><td>Posts as "TGoat" unless you set <code>DiscordWebhook.Username</code>.</td></tr>
     <tr><th scope="row">Discord bot</th><td>None.</td><td>Every Telegram command. See <a href="discord.html#discord">Discord bot</a>.</td></tr>
   </tbody>
@@ -894,7 +896,7 @@
 </section>
 
 <footer>
-  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/changes.html</code> in the project. Build 0.2.0. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
+  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/changes.html</code> in the project. Build 0.2.1. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
 </footer>
 
 </main>

@@ -12,6 +12,39 @@ stable version. New features come first in alphas of the next version
 `config/` and `data/` folders before replacing the program. The full guide is [docs/index.html](docs/index.html), and its
 [Known limits](docs/limits.html#limits) section lists what is missing.
 
+## [0.2.1] - 2026-12-19
+
+The remaining requests of a tester: a weekly sleep schedule, attacks after
+the whole scan, an Empire page, and a game page that stays on your planet.
+
+### Added
+
+- `SleepMode.Schedule` gives each day of the week its own sleep: as many
+  windows as you want, of any length (a nap, a whole weekend), or no sleep
+  that day. The Settings page draws the week. A day without a row keeps
+  `SleepMode.GoToSleep` and `SleepMode.WakeUp`.
+- `AutoFarm.AttackAfterScan` (off) probes every system to scan first, then
+  attacks the best targets of the whole scan. Only the good targets are
+  probed again when their report got old, and a looted target that is still
+  worth it is attacked again in the same round. The reason code is
+  `attacks_after_scan`.
+- The Empire page puts every planet and moon side by side: stock, production,
+  works under way, building levels, ships and defences, with totals and
+  without any request to the game. Below, your research and, from the
+  universe's public files, your rank and the players who live near your
+  planets. See [Empire](docs/interface.html#ui-empire).
+
+### Fixed
+
+- "Open its logs" in a feature's panel keeps the account you were looking at in
+  the page header, even when you opened that account from an alert.
+- AutoFarm reads an espionage report that lands a second after it looked at the
+  inbox within seconds. It used to wait for the next pass, several minutes
+  later.
+- On the OGame page, your tab stays on your planet when the bot looks at
+  another one, as the Defender does during an attack. Your next click used to
+  open the bot's planet, and a fleet sent at that moment left from it.
+
 ## [0.2.0] - 2026-12-18
 
 TGoat 0.2.0 plays IAS, the anomalies of Project Orion (every IAS entry of

@@ -32,7 +32,7 @@
     </ul>
   </nav>
   <aside class="alpha-banner" role="note" aria-label="Warning">
-    <p><strong>TGoat 0.2.0.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
+    <p><strong>TGoat 0.2.1.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
   </aside>
 </div>
 
@@ -108,7 +108,7 @@
 </div>
 </details>
 <details>
-<summary>All new settings (119)</summary>
+<summary>All new settings (121)</summary>
 <div class="table-wrap" role="region" aria-label="New settings" tabindex="0">
 <table class="wide">
   <caption class="sr-only">Settings added by the November 2026 reviews</caption>
@@ -192,6 +192,7 @@
     <tr><th scope="row"><code>Expeditions.MinFreeSlotsForWave</code></th><td class="num">0</td><td>Free expedition slots that start a wave; 0: one, or a third of them with <code>Pace.Waves</code>.</td></tr>
     <tr><th scope="row"><code>Expeditions.NightRound</code></th><td>false</td><td>See the options above.</td></tr>
     <tr><th scope="row"><code>Expeditions.NightRoundReturn</code></th><td>AfterWake</td><td>When the night round comes back. AfterWake: 5 to 30 min after the wake-up. BeforeWake: 5 to 30 min before it; a fleet that lands on a planet then sits there while you sleep and can be raided, from a moon it is safe. BeforeWake needs <code>SleepMode.PreventIfThereAreFleets</code> off, otherwise the bedtime would wait for the fleet: the night round then comes back after the wake-up, and the log says so.</td></tr>
+    <tr><th scope="row"><code>SleepMode.Schedule</code></th><td>empty</td><td>Gives some days of the week their own sleep. Each row has a day (EveryDay, Weekdays, Weekend or Monday to Sunday), a bedtime, a wake-up time and extra full days. A day can have several rows, such as a night and a nap. A named day replaces Weekdays or Weekend, which replace EveryDay; a day without a row keeps <code>SleepMode.GoToSleep</code> and <code>SleepMode.WakeUp</code>. The same time twice means no sleep that day. The Settings page draws the week under the rows.</td></tr>
     <tr><th scope="row"><code>SleepMode.MaxFleetWait</code></th><td class="num">60 min</td><td>Longest delay of the bedtime for fleets in flight (<code>SleepMode.PreventIfThereAreFleets</code>): a fleet that lands later does not keep the account awake, it lands during the sleep, watched by the Defender. 0 waits for every fleet.</td></tr>
     <tr><th scope="row"><code>Expeditions.BuildFleet</code></th><td>Suggest</td><td>Ships expeditions lack. Pathfinders for a Discoverer, one for each expedition an origin sends, valued by the find model alone. More of the main ship for any class, only with every slot in use and once 7 days and 20 results show finds cut by a full hold (measured, or by the find model fitted to those finds), each added ship paying back within the limit below. Off: never. Suggest: sent to you with cost, value per day and payback, built when you accept, never more than you accepted. Automatic: one order per check. Ships are paid from the origin's surplus, never from what the Brain keeps for builds ranked before cargo ships.</td></tr>
     <tr><th scope="row"><code>LoginBrowser</code></th><td>Auto</td><td>Browser that TGoat opens for <a href="start.html#browser-login">Sign in with your browser</a> and <code>tgoat login</code>, on the computer that runs TGoat. Auto: your default browser when it is Chrome, Edge, Brave, Chromium or Opera, else the first of them installed, and Firefox only when none is. Or the full path of a browser program.</td></tr>
@@ -216,6 +217,7 @@
     <tr><th scope="row"><code>AutoColonize.Abandon.MaxAttempts</code></th><td class="num">10</td><td>Failed colonies in a zone before Colonize stops abandoning there.</td></tr>
     <tr><th scope="row"><code>AutoColonize.ParallelTries</code></th><td class="num">1</td><td>With abandon, colony ships in flight at once, never more than the free planet slots.</td></tr>
     <tr><th scope="row"><code>AutoColonize.DiscordWebhook.Active</code>, <code>AutoColonize.TelegramMessenger.Active</code></th><td>true and false</td><td>Colonize notifications.</td></tr>
+    <tr><th scope="row"><code>AutoFarm.AttackAfterScan</code></th><td>false</td><td>Probes every system of <code>AutoFarm.ScanRange</code> first, then attacks, so the fleet slots go to the best targets of the whole scan. A good target whose report is older than <code>AutoFarm.AttackReportMaxAge</code> is probed again before its attack; a refused one is not. A looted target that still holds more than <code>AutoFarm.MinimumResources</code> is probed and attacked again in the same round.</td></tr>
     <tr><th scope="row"><code>AutoFarm.BuildBreakers</code></th><td>Suggest</td><td>Combat ships for targets AutoFarm turns down for their defences or ships: Off, Suggest (TGoat proposes the cheapest fleet that pays back, with its cost, loot per day, payback and risk) or Automatic (builds it within the Brain's reserves, one order per pass, only if your AutoFarm settings would raid with it). See <a href="changes.html#breakers">Combat ships for defended targets</a>.</td></tr>
     <tr><th scope="row"><code>AutoFarm.BreakerMaxPaybackDays</code></th><td class="num">3 days</td><td>Longest payback of a combat fleet; above it, nothing is proposed or built.</td></tr>
     <tr><th scope="row"><code>AutoFarm.DeleteReports</code></th><td>true</td><td>Deletes the espionage reports AutoFarm has used. Off, they all stay in your inbox; AutoFarm still reads only the new ones and stops at the first one it already knows.</td></tr>
@@ -329,7 +331,7 @@
 </section>
 
 <footer>
-  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/settings.html</code> in the project. Build 0.2.0. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
+  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/settings.html</code> in the project. Build 0.2.1. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
 </footer>
 
 </main>

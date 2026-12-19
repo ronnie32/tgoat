@@ -32,7 +32,7 @@
     </ul>
   </nav>
   <aside class="alpha-banner" role="note" aria-label="Warning">
-    <p><strong>TGoat 0.2.0.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
+    <p><strong>TGoat 0.2.1.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
   </aside>
 </div>
 
@@ -72,7 +72,7 @@
 </ul>
 </aside>
 <p>When another computer can reach TGoat, every page first asks for your password: see <a href="#ui-signin">Sign-in</a>.</p>
-<p>The top bar links seven pages: <strong>Map</strong>, <strong>Deck</strong>, <strong>Logs</strong>, <strong>Settings</strong>, <strong>Instances</strong>, <strong>AutoFarm</strong> and <strong>OGame</strong>. What they share is in <a href="#ui-shell">On every page</a>.</p>
+<p>The top bar links eight pages: <strong>Map</strong>, <strong>Empire</strong>, <strong>Deck</strong>, <strong>Logs</strong>, <strong>Settings</strong>, <strong>Instances</strong>, <strong>AutoFarm</strong> and <strong>OGame</strong>. What they share is in <a href="#ui-shell">On every page</a>.</p>
 
 <h3 id="ui-first-run">First run: adding your account</h3>
 <p>With no account yet, TGoat opens the <strong>Instances</strong> page at <strong>Add an account</strong>. The other pages link to it.</p>
@@ -296,6 +296,16 @@
 </figure>
 <p><strong>Bridge view</strong> (<kbd>B</kbd>) puts you aboard a fleet in flight, in 3D, with its route, countdown, ships and cargo. A list at the top changes fleet. <strong>Back to the map</strong> or <kbd>Esc</kbd> leaves.</p>
 <p>It needs a wide screen and a browser with 3D graphics. While the instance is not connected, the button is greyed out.</p>
+
+<h3 id="ui-empire">Empire</h3>
+<p>The Empire page puts all your planets side by side, one column each, like the game's Empire view but without the Commander. It shows what TGoat already knows, so opening it asks the game nothing.</p>
+<ul>
+  <li><strong>Planets</strong>, <strong>Moons</strong> or <strong>Both</strong> picks the columns. The first one adds them up. A planet's name opens it on the Map.</li>
+  <li>The rows give the stock with a bar for its storage (red when it is full), the production per hour, what is under way with its countdown, the level of every building, the ships and the defences. A level being built reads "31 → 32".</li>
+  <li>Click a row's name to order the planets by it: highest first, lowest first, then the order of the game. Click a section title to fold it.</li>
+  <li><strong>Research</strong> lists the account's technologies.</li>
+  <li><strong>Around you</strong> comes from the public files Gameforge publishes for each universe: your rank, how many players are active, and the players who own a planet within 10 systems of yours, with their points, their military points, their number of ships and their closest planet. TGoat reads a file again only when it is due, at most once an hour, and never while the account sleeps.</li>
+</ul>
 
 <h3 id="ui-deck">Command deck</h3>
 <p>The command deck (<strong>Deck</strong>) shows your empire in 3D from your flagship, framed by instruments. Leave it open on a second screen to watch for attacks.</p>
@@ -688,7 +698,7 @@
 <p>Changed meaning: <code>max_level_reached</code> and <code>return_too_slow</code> no longer stop a planet; it is checked again in 11 to 13 hours. For lifeform research, <code>max_level_reached</code> stops it only once all 18 research slots are open. <code>more_expensive_than_mine</code> compares paybacks in days. <code>energy_deficit</code> also covers energy built ahead of a mine.</p>
 </details>
 <details>
-<summary>Every other reason code (341)</summary>
+<summary>Every other reason code (342)</summary>
 <div class="table-wrap" role="region" aria-label="Other reason codes" tabindex="0">
 <table class="wide">
   <caption class="sr-only">Every other reason code, by feature</caption>
@@ -822,6 +832,7 @@
     <tr data-paid="orion"><th scope="row"><code>orion_stand</code></th><td>IAS</td><td>The fleet stays on a PvP anomaly to fight an attack it wins in the simulation (<code>IAS.Stand</code>).</td></tr>
     <tr data-paid="orion"><th scope="row"><code>orion_pvp_attacker</code></th><td>IAS</td><td>TGoat learned a player who attacks your IAS fleet: PvP anomalies near their planets are skipped (<code>IAS.PvPRisk</code>).</td></tr>
     <tr><th scope="row"><code>invalid_settings</code>, <code>no_scan_range</code></th><td>AutoFarm</td><td>A setting stops AutoFarm, such as a cargo type without cargo room; or <code>AutoFarm.ScanRange</code> is empty.</td></tr>
+    <tr><th scope="row"><code>attacks_after_scan</code></th><td>AutoFarm</td><td>Good targets wait for the end of the scan (<code>AutoFarm.AttackAfterScan</code>).</td></tr>
     <tr><th scope="row"><code>no_targets</code>, <code>nothing_to_do</code></th><td>AutoFarm</td><td>No target to attack; or a full cycle with nothing to do: AutoFarm checks less often.</td></tr>
     <tr><th scope="row"><code>scan_failed</code>, <code>report_processing_incomplete</code></th><td>AutoFarm</td><td>A galaxy view, or a page of espionage reports, could not be read or cleaned. Tried again at the next pass.</td></tr>
     <tr><th scope="row"><code>reports_awaited</code>, <code>not_enough_probes</code>, <code>cancelled</code></th><td>AutoFarm</td><td>Probes are still on their way, the reports are read at the next pass; too few probes at the origin; the pass was cancelled.</td></tr>
@@ -982,6 +993,7 @@
 <p>Turn <strong>Manual mode</strong> on before you act in the game, so the bot doesn't act at the same time. The bar turns gold and the bot pauses once it has finished what it was doing. The Defender keeps watching and alerts you. A fleet-save it planned before still leaves at its time.</p>
 <p>Manual mode turns itself off 30 seconds after your last click in the game, and the bot resumes.</p>
 <p>If your browser cannot reach the game proxy (a tunnel or Docker port mapping that forwards only the interface's port, a firewall), the page says so, with the address it tried and what to do, instead of loading forever. It does the same if the game has not loaded after 30 seconds. <strong>Try again</strong> checks anew.</p>
+<p>The bot and you share one session, and the game remembers one current planet per session. When the bot looks at another planet, for example during an attack, your next click still opens the planet you were on, and a fleet you send leaves from it.</p>
 <h4 id="ui-you-play">While you play</h4>
 <p>You don't need manual mode to play in your own browser. When you start, cancel or speed up something in a queue that TGoat did not order, the game's channel tells TGoat, without any request. The features that build or send fleets wait, as in manual mode, and the Defender keeps watching and still answers an attack. Each new action pushes the restart back; after 10 minutes without one (<code>General.YieldWhenYouPlay</code>), the features start again one by one.</p>
 <p>The Map, the Instances page and the instance switcher say so ("you play"), with the earliest restart time. Telegram and Discord show it in <code>/getmain</code>, and in <code>/getmainstats</code> a paused feature reads "paused while you play in the game". The reason code is <code>you_play_in_game</code>. A fleet you send by hand is not seen.</p>
@@ -1079,7 +1091,7 @@
 </section>
 
 <footer>
-  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/interface.html</code> in the project. Build 0.2.0. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
+  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/interface.html</code> in the project. Build 0.2.1. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
 </footer>
 
 </main>
