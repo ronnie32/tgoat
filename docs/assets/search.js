@@ -704,10 +704,13 @@
     list.setAttribute('aria-label', 'Results');
     var foot = el('div', 'gs-foot');
     foot.setAttribute('aria-hidden', 'true');
-    [['↑', '↓', ' to move'], ['Enter', ' to open'], ['Esc', ' to close']].forEach(function (k, i) {
+    [['up', 'down', ' to move'], ['Enter', ' to open'], ['Esc', ' to close']].forEach(function (k, i) {
       if (i) foot.appendChild(doc.createTextNode(' · '));
       k.forEach(function (part, j) {
-        foot.appendChild(j < k.length - 1 ? el('kbd', null, part) : doc.createTextNode(part));
+        if (j === k.length - 1) { foot.appendChild(doc.createTextNode(part)); return; }
+        var key = el('kbd', null, /^(up|down)$/.test(part) ? '' : part);
+        if (!key.textContent) key.appendChild(el('i', 'arrow is-' + part)); // drawn in guide.css
+        foot.appendChild(key);
       });
     });
     var help = el('span', 'sr-only', 'Results appear as you type. Use the up and down arrows to move, Enter to open. Shortcut: slash or Control K.');

@@ -12,6 +12,126 @@ stable version. New features come first in alphas of the next version
 `config/` and `data/` folders before replacing the program. The full guide is [docs/index.html](docs/index.html), and its
 [Known limits](docs/limits.html#limits) section lists what is missing.
 
+## [0.3.0] - 2026-12-22
+
+A new interface, drawn as the instruments of a ship, with a new 3D and less
+text. IAS builds its scanners next to a busy AutoMine, and can play from your
+moon.
+
+### Changed
+
+- The interface is new: every page shows instruments instead of text, and keeps
+  the figures and the reasons behind **Details**, **Why** or a click. Each fleet
+  slot is a bay with the sign of its mission, filling up until the fleet is
+  back; click one to open its fleet. Expeditions are stars.
+- The 3D of the Deck and the bridge view is new: each of the 15 ships of the
+  game has its own model, and planets have continents, clouds, city lights, lava
+  or craters. A fleet shows the ships it really carries, and the Deck those
+  docked at the planet or moon you guard. A planet is drawn from its coordinates
+  and temperature, and keeps the same look on every page.
+- The Deck opens in the **Cockpit** of a ship, moored at the planet you guard:
+  click one of your fleets to fly aboard, on its real route. The planets of the
+  other players go by at their real coordinates, with their names. A hologram
+  above the console shows the space around you: your ship, your planets, your
+  route, an attacker in red. The screens of the dashboard show the ships of a
+  fleet as 3D holograms, yours and the attacker's, and a visor on the window
+  frames where you are going. Drag to look around. When an attack arrives, the
+  cabin turns red. `V` shows the ship from outside. TGoat does not see the
+  fleets of other players, except those that attack you.
+- The Deck has two more cameras, **Orbit** and **Tactical** (your planets and
+  routes from above), a list of the next fleet events, and **Hide HUD** (`H`),
+  which leaves only the scene and the attack alerts. Select a fleet and the
+  camera stays on it until you close its panel.
+- The timeline under the Map has four rows, **Arrivals**, **Returns**, **Works**
+  and **Bot**, and each event carries the sign of its mission, building or
+  feature. The next minutes take the most room. Events too close to be told
+  apart become one mark with a count: point at it to list them, click one to
+  open it. An attack is a red bar across the four rows, with the attacker, the
+  target and the time left.
+- A time left is written "in 14:59", and a time of day stands alone, "15:24".
+  The two looked the same before.
+- The attack banner is a scene: the countdown, the attacker's fleet in pictures
+  and their heaviest ship moving toward your planet until the impact. A proposal
+  comes as one card, with **Accept** and **Later**. The update banner gives one
+  message at a time.
+- The AutoFarm, IAS, Instances and Empire pages open on what matters: a radar
+  that counts down to AutoFarm's next pass and its haul in crates, the map of
+  the anomalies and the missions, one save slot per account, one card per planet
+  with its stock, queues and energy. On Empire, **Attention** keeps the planets
+  with a storage at 85% or more or with negative energy, and **Compare** puts
+  them side by side. On the IAS page, a mission keeps the same sign on the map,
+  in the list and on its time chart, which has a legend.
+- The Settings page opens on one picture per feature, with its ON/OFF switch.
+  Each feature shows its settings as cards, sorted in tabs: one drawing per
+  subject (ships, buildings, research, lifeform technologies), a gauge under the
+  numbers, and the help behind each **i** (**Explain everything** opens them
+  all). In the menu, three stripes light up when a feature is on. A changed
+  value keeps a pink edge, with what it was and **Undo**.
+- Priority lists are numbered tiles: drag one, or use its arrows. Tiles joined
+  by "=" share a rank.
+- Pages use the whole width of large screens.
+- `Expeditions.ManualShips.Ships` is a gallery: one drawing per ship, with its
+  number below.
+- The weekly sleep schedule is set on a chart: one line per night, from noon to
+  noon, so a bedtime after midnight stays on the evening before. Drag a bar or
+  its ends, or type the times, then copy a night to others. The rows are still
+  there below, for a nap or several windows a day. Schedules already saved keep
+  their hours.
+- `Brain.AutoResearch.KeepCombatAndDrives` compares costs, no longer level
+  numbers: hyperspace drive costs 30 times combustion drive at the same level,
+  and both were raised to the same one. 1 raises each combat technology and
+  drive while its next level costs at most half of your dearest economy
+  research, 2 a quarter, 3 an eighth. If you use this setting, check its value.
+- Log lines read "Main / AutoMine" when several instances run, and in the
+  console each reason under a message starts with a dot. If a script of yours
+  reads the log, check that it still finds the instance name.
+
+### Added
+
+- `IAS.BuildAhead` (10 minutes): a scanner or Control Center level that delays
+  AutoMine by at most this long goes before it. It may use the stock AutoMine
+  is saving, and takes the next turn of a busy building queue. 0 keeps
+  AutoMine first, as before.
+- `IAS.FromMoon` (off) scans from the moon of the scanning planet, so the
+  rewards land on the moon, where no phalanx sees them come. They stay there
+  until you or AutoRepatriate bring them to a planet.
+- Settings an update adds are marked **New** in the Settings page, with their
+  number on its link, until you mark them as read or change them. Type `new:`
+  in **Find a setting** to list them.
+
+### Fixed
+
+- A game tab that lost its sign-in goes back to the OGame page over plain HTTP
+  too, for example `http://192.168.1.50:9091` from another computer. It still
+  showed the raw `game_signin_required` error there. With several accounts, it
+  reopens the right one.
+- `Brain.AutoMine.MinResearchLab` is reached on planets whose mines are done.
+  The lab was only raised when it cost less than the next mine, so it stopped
+  with the mines. The missile silo, the space dock and the lab of the research
+  planet had the same fault.
+- Labs get their turn on an account that researches all the time. The game
+  refuses every lab while a research runs: AutoResearch now raises the labs you
+  ask for together between two researches, and resumes when the last is done.
+  AutoMine brings their resources beforehand.
+- AutoResearch says which lab it waits for when one is being raised on another
+  planet, instead of sending a research the game refuses.
+- A minimum shipyard or lab level above the maximum one is followed.
+- IAS builds its scanners on an account where AutoMine builds all the time. A
+  scanner used to wait for a free queue and spare resources that never came.
+- TGoat no longer takes its own scanner or Control Center order for you playing
+  in the game. Each one used to hold every feature for 10 minutes
+  (`General.YieldWhenYouPlay`).
+- A new `IAS.AnomalyLevel` is looked at within a minute or two. TGoat used to
+  keep its old timer, up to 14 hours. The same goes for every IAS setting, for
+  `Expeditions.BuildFleet` and for Directives, and "Run now" now looks at all
+  of IAS.
+- When the planets with the lowest scanners are busy, TGoat tries the others.
+  It only looked at three.
+- The IAS page says when TGoat tries the next scanner level and what it waits
+  for, and the log says it too.
+- An IAS fleet leaves from the moon rather than from its planet when both have
+  the ships: the flight is the same and no phalanx sees it leave.
+
 ## [0.2.1] - 2026-12-19
 
 The remaining requests of a tester: a weekly sleep schedule, attacks after
@@ -739,7 +859,7 @@ First beta: from now on, only fixes until 0.1.0.
   `Pace.Waves` on to keep them (Human and Custom modes; Rage never waits).
   A settings file that already sets `Pace.Waves` to true keeps its waves.
 - A readable console: long messages wrap to the window instead of running
-  under the time, with the action first and each reason below it (↳). Every
+  under the time, with the action first and each reason below it. Every
   message starts at the same column, long feature names are shortened
   (LF Research, DailyOffer…), the instance name shows only when more than
   one instance runs, and coordinates, numbers, durations and setting names
@@ -1273,7 +1393,7 @@ Expect bugs, and try it on a secondary account first.
   report shows explorations, artifacts, ships lost and lifeforms found, such
   as "last 24 h: 10 explorations, 21 artifacts, 2 ships lost, no species".
   Reading only opens the message tab; nothing is deleted.
-- Easier log lines: time, instance › feature, then the message; ⚠ marks a
+- Easier log lines: time, instance and feature, then the message; ⚠ marks a
   warning, ✖ an error, and each feature's name has its own colour.
   `Logging.Style` (Readable, Levels, TBot) and `Logging.Colours` change the
   console, `TGoat.log` and the Logs page at once; pick a feature's colour with
@@ -1450,7 +1570,7 @@ Expect bugs, and try it on a secondary account first.
   less than 10 minutes ago and no research can have finished since.
 - AutoFarm sends its probes like a player, with the galaxy view's spy button:
   one request per target instead of about ten (a 30-probe pass on a simulated
-  game: 309 requests → 40). Fuel, sleep, breaks, the attack guard and slots are
+  game: 40 requests instead of 309). Fuel, sleep, breaks, the attack guard and slots are
   still checked first. If the game refuses, that target goes through the fleet
   page, and the log says so once.
 - AutoFarm deletes the espionage reports it has read in one request per inbox

@@ -18,7 +18,7 @@
 
 <div class="site-top">
   <nav class="site-nav" aria-label="Guide">
-    <a class="brand" href="index.html" title="TGoat"><img class="brand-mark" src="assets/favicon.svg" width="40" height="40" alt="TGoat"> <span class="alpha-badge">beta</span></a>
+    <a class="brand" href="index.html" title="TGoat"><img class="brand-mark" src="assets/favicon.svg" width="40" height="40" alt=""> TGoat</a>
     <ul>
       <li><a href="index.html">Home</a></li>
       <li><a href="start.html">Get started</a></li>
@@ -32,7 +32,7 @@
     </ul>
   </nav>
   <aside class="alpha-banner" role="note" aria-label="Warning">
-    <p><strong>TGoat 0.2.1.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
+    <p><strong>TGoat 0.3.0.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
   </aside>
 </div>
 
@@ -47,7 +47,7 @@
 <ul>
   <li>This page lists what TGoat does not do yet, or does only in part, and what real play has not confirmed.</li>
   <li>For two-factor authentication or the <code>gf-pow-captcha</code>, <a href="start.html#browser-login">sign in with your browser</a>.</li>
-  <li>The web interface has no login, and <code>secrets.json</code> is plain text: keep both on your own computer.</li>
+  <li>By default, the web interface asks for no password on the computer that runs TGoat, and <code>secrets.json</code> is plain text: use a computer only you use.</li>
   <li>A sleep you asked for, a planned ghost sleep, a break and pending Discord confirmations end when TGoat restarts.</li>
   <li>If something on the <a href="#to-check">list to check</a> misbehaves for you, <a href="start.html#alpha-report">report it</a>.</li>
 </ul>
@@ -60,7 +60,7 @@
   <li><strong>The fleet-save</strong> neither escapes through a jump gate nor sends an expedition as a last resort yet: <code>Defender.Autofleet.UseJumpGate</code> and <code>ExpeditionAsLastResort</code> are not used yet, whatever their value.</li>
   <li><strong>The night watch on alert</strong> (<code>Defender.NightWatch</code>, the default) checks only after a game message, usually the attacker's spy report. An attack sent without one, or more than about 15 minutes after it, is not seen until the wake-up. <code>Always</code> checks all night, at the cost of activity on one planet.</li>
   <li><strong>When the server time cannot be read</strong>, the Defender's fleet-save leaves at once, for at least an hour. A last look at an empty planet already planned is then made on your computer's clock until the server time comes back, and a recall already set is not moved for a new attack: keep that clock right.</li>
-  <li><strong>The web interface has no login</strong>, yet it handles passwords. It listens on <code>localhost</code> only by default. Keep it that way unless you protect it yourself.</li>
+  <li><strong>The web interface asks for no password</strong> while only the computer that runs TGoat can reach it, which is the default (<code>WebUI.SignIn</code> Auto). Anyone using that computer can open it. It asks for one as soon as another computer can reach it (<a href="start.html#webui-signin">how</a>).</li>
   <li><strong><code>secrets.json</code> is plain text.</strong> Only you can read it on Linux and macOS. On Windows nothing restricts it, so keep the folder private.</li>
   <li><strong>Secret history:</strong> only the previous version is kept, in <code>secrets.json.bak</code>. A password changed in two places at once is not flagged as a conflict, so change it in one place at a time.</li>
   <li><strong>The saved session is not tied to its account.</strong> If you change the e-mail without a new token, the old session is dropped only when the new account has no player in the universe. Give a new token with every e-mail change.</li>
@@ -137,7 +137,7 @@
   <li>The debris of destroyed satellites and crawlers, taken as 30%. The game does not give TGoat your universe's rate.</li>
   <li>Game rules TGoat assumes:
     <ul>
-      <li>the research lab cannot be raised while a research runs;</li>
+      <li>no research lab can be raised, on any planet, while a research runs, and no research starts while a lab is being raised;</li>
       <li>a colony ship that arrives while a colony awaits its decision finds the account full and flies back;</li>
       <li>the arrival gate recharges like the departure gate, which TGoat reads.</li>
     </ul>
@@ -154,7 +154,7 @@
     </ul>
   </li>
   <li>Sign in from another computer (<code>tgoat login --to</code>): tested with fakes, not yet run against a TGoat on a real server.</li>
-  <li>Updates: checking, downloading, installing and rolling back were tested against a simulated GitHub. The first real update will be the next alpha.</li>
+  <li>Updates: checking, downloading, installing and rolling back were tested against a simulated GitHub.</li>
   <li>The night watch over a whole night. The channel's alert on a spy report and its health check were checked in the game in short tests. Its reaction when the game ends its session (you log in again elsewhere) was tested against a simulated server only.</li>
   <li>The game's queue signals by day: which kinds of change the game sends for a build, a cancel, a speed-up or a shipyard order, whether TGoat's own orders send one, and which queue box each names. Waiting while you play and an early end of a build rely on them.</li>
   <li>Project Orion in the event list: how it shows a hostile fleet on your fleet at an anomaly. TGoat decides by the destination alone.</li>
@@ -170,7 +170,7 @@
 </section>
 
 <footer>
-  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/limits.html</code> in the project. Build 0.2.1. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
+  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/limits.html</code> in the project. Build 0.3.0. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
 </footer>
 
 </main>

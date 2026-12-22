@@ -18,7 +18,7 @@
 
 <div class="site-top">
   <nav class="site-nav" aria-label="Guide">
-    <a class="brand" href="index.html" title="TGoat"><img class="brand-mark" src="assets/favicon.svg" width="40" height="40" alt="TGoat"> <span class="alpha-badge">beta</span></a>
+    <a class="brand" href="index.html" title="TGoat"><img class="brand-mark" src="assets/favicon.svg" width="40" height="40" alt=""> TGoat</a>
     <ul>
       <li><a href="index.html">Home</a></li>
       <li><a href="start.html">Get started</a></li>
@@ -32,7 +32,7 @@
     </ul>
   </nav>
   <aside class="alpha-banner" role="note" aria-label="Warning">
-    <p><strong>TGoat 0.2.1.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
+    <p><strong>TGoat 0.3.0.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
   </aside>
 </div>
 
@@ -85,7 +85,7 @@
 <h2 id="every">Every change from TBot 3.6</h2>
 <aside class="in-short" aria-label="In short">
 <ul>
-  <li>Every difference between TBot 3.6 and TGoat that a player can notice: <span data-count="rows">391</span> rows in <span data-count="features">32</span> features.</li>
+  <li>Every difference between TBot 3.6 and TGoat that a player can notice: <span data-count="rows">392</span> rows in <span data-count="features">32</span> features.</li>
   <li>Each row gives a topic, what TBot did and what TGoat does now.</li>
   <li>Type a few words in the filter to keep only the rows that contain them.</li>
   <li>For the short version, read <a href="from-tbot.html">What changes for you</a>.</li>
@@ -95,9 +95,9 @@
 <h3 id="find">Find a change</h3>
 <div class="change-filter" role="search" style="margin:1rem 0 1.5rem">
   <label for="change-filter-input" style="display:block;font-weight:600;margin-bottom:.35rem">Filter the rows</label>
-  <input id="change-filter-input" type="search" autocomplete="off" spellcheck="false" placeholder="for example: deuterium, fleet-save, MinFields" aria-describedby="change-filter-status" style="box-sizing:border-box;width:100%;max-width:30rem;font:inherit;padding:.5rem .7rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text)">
-  <button type="button" id="change-filter-all" style="font:inherit;margin:.5rem 0 0;padding:.4rem .8rem;border:1px solid var(--border);border-radius:8px;background:var(--surface);color:var(--text);cursor:pointer">Open all</button>
-  <p id="change-filter-status" aria-live="polite" style="margin:.5rem 0 0;color:var(--muted)">Showing all <span data-count="rows">391</span> rows. Every word you type must appear in a row.</p>
+  <input id="change-filter-input" type="search" autocomplete="off" spellcheck="false" placeholder="for example: deuterium, fleet-save, MinFields" aria-describedby="change-filter-status" style="box-sizing:border-box;width:100%;max-width:30rem;font:inherit;padding:.5rem .7rem;border:1px solid var(--border);border-radius:2px;background:var(--surface);color:var(--text)">
+  <button type="button" id="change-filter-all" style="font:inherit;margin:.5rem 0 0;padding:.4rem .8rem;border:1px solid var(--border);border-radius:2px;background:var(--surface);color:var(--text);cursor:pointer">Open all</button>
+  <p id="change-filter-status" aria-live="polite" style="margin:.5rem 0 0;color:var(--muted)">Showing all <span data-count="rows">392</span> rows. Every word you type must appear in a row.</p>
 </div>
 <p>"Before" is what TBot 3.6 did. "Now" is what TGoat does. A dash means the behaviour did not exist.</p>
 
@@ -131,7 +131,7 @@
     <tr><th scope="row">Missile attack</th><td>Marked handled before the anti-ballistic missiles were ordered: a failure (busy shipyard, resources) was never retried. Silo capacity wrong (3 places at level 3, not 30).</td><td>Alerted once. Handled once the order is accepted, or when nothing more can be built (silo full of anti-ballistic missiles, below level 2); otherwise retried at the next check. An order that came back with an error is checked before any other: never two orders against the same strike. Silo capacity correct.</td></tr>
     <tr><th scope="row">Attack alert on game pages</th><td>Ignored: an attack was seen only at the Defender's next check.</td><td>A page that shows the alert brings the Defender's check forward to 5 to 15 s later, once per change of the alert, with no extra request otherwise; the event list still decides. A galaxy view that shows your selected planet or moon under attack does the same, once per celestial.</td></tr>
     <tr><th scope="row">Hostile fleet aimed at something that is not your planet or moon (Project Orion)</th><td>Did not exist.</td><td>After reading your celestial list again, a hostile fleet whose destination is none of your planets or moons is not an attack on a planet: no fleet-save, no alarm. One notification per event says a hostile fleet is heading for your fleet, and that TGoat only protects fleets on your planets and moons. An attack on a planet or moon, a new colony included, is handled as before whatever its mission. The list is also read at night for this, once per event. When the destination cannot be read, or the list cannot be read, it is still treated as an attack.</td></tr>
-    <tr><th scope="row">Resources an attack would plunder (option <code>Defender.HideResourcesInBuild</code>, off by default)</th><td>—</td><td>1 to 4 min before the impact, the build that keeps the most out of the plunder starts, within the Brain's maximum levels; it is cancelled 20 to 90 s after the last wave, and the game gives its cost back. Only what the fleet-save leaves counts. Nothing below <code>MinLootAvoided</code> (50,000 in deuterium value), never a build TGoat did not start, and not during sleep unless <code>WhileAsleep</code> is on.</td></tr>
+    <tr><th scope="row">Resources an attack would plunder (option <code>Defender.HideResourcesInBuild</code>, off by default)</th><td>None</td><td>1 to 4 min before the impact, the build that keeps the most out of the plunder starts, within the Brain's maximum levels; it is cancelled 20 to 90 s after the last wave, and the game gives its cost back. Only what the fleet-save leaves counts. Nothing below <code>MinLootAvoided</code> (50,000 in deuterium value), never a build TGoat did not start, and not during sleep unless <code>WhileAsleep</code> is on.</td></tr>
     <tr><th scope="row">Fleet-save near the last system of the galaxy</th><td>Could loop.</td><td>Leaves normally.</td></tr>
   </tbody>
 </table>
@@ -160,10 +160,10 @@
     <tr><th scope="row"><code>AutoFleetSave.OnlyMoons</code></th><td>True by default: planet fleets stayed in place at night.</td><td>False by default: the bedtime fleet-save also leaves from planets.</td></tr>
     <tr><th scope="row">Defender</th><td>Stopped.</td><td>Keeps watch (see <a href="#defender">Defender</a>).</td></tr>
     <tr><th scope="row">Login on wake-up</th><td>Full login, often a captcha.</td><td>Reuses the saved session.</td></tr>
-    <tr><th scope="row">Log messages</th><td>—</td><td>"Asleep until …", "Awake again: …".</td></tr>
+    <tr><th scope="row">Log messages</th><td>None</td><td>"Asleep until …", "Awake again: …".</td></tr>
     <tr><th scope="row">Bedtime notice</th><td>Said what was saved.</td><td>Also says how the Defender watches during sleep and what that costs, and what stays exposed: fleets not tried, failed fleet-saves, resources (extended on 2026-11-15, R6, and 2026-11-16).</td></tr>
     <tr><th scope="row">Breaks during the day (option <code>SleepMode.Breaks.Active</code>, off by default)</th><td>The account stayed active all day.</td><td>1 to 2 breaks a day, 30 to 90 min each, at random times, more than 2 h from waking up and from bedtime. No fleet sent, no queue restarted. The Defender keeps watch, and Harvest still collects a field left by an attack on your celestials. The offer of the day is not bought during a break. Afterwards the features start again one by one. A reconnection does not end a break.</td></tr>
-    <tr><th scope="row">Defender during a break (option <code>SleepMode.Breaks.DefenderAtSleepPace</code>, off by default)</th><td>—</td><td>It watches as at night (<code>Defender.NightWatch</code>, on alert by default) instead of at its day pace.</td></tr>
+    <tr><th scope="row">Defender during a break (option <code>SleepMode.Breaks.DefenderAtSleepPace</code>, off by default)</th><td>None</td><td>It watches as at night (<code>Defender.NightWatch</code>, on alert by default) instead of at its day pace.</td></tr>
     <tr><th scope="row">Restart at wake-up</th><td>Every feature started again within 2 min, always in the same order.</td><td>Each starts again after its own reaction delay (about 3 min, sometimes up to 1 h); the Defender checks at once.</td></tr>
     <tr><th scope="row">Night round (option <code>Expeditions.NightRound</code>, off by default)</th><td>Expedition slots emptied before bedtime, and the cargo ships stayed home at night.</td><td>10 to 40 min before bedtime, every free slot leaves to come back 5 to 30 min after the wake-up, or before it with <code>Expeditions.NightRoundReturn</code> BeforeWake. It flies at the slowest speed that does it with 1 h of holding; only when even the slowest speed is too short does it hold longer (whole hours, at most your Astrophysics level). A delay event grows with the holding time, and holding burns deuterium. Needs sleep mode. Near the bedtime, the sends follow each other faster so that the whole round leaves before the sleep.</td></tr>
     <tr><th scope="row">Expedition that would come back during sleep</th><td>Stopped the worker until it was restarted.</td><td>The worker waits for the wake-up, or for the night round.</td></tr>
@@ -184,7 +184,7 @@
     <tr><th scope="row">After an impact on one of your celestials</th><td>The next pass.</td><td>20 to 90 s (Harvest, Brain under attack).</td></tr>
     <tr><th scope="row">Decision on a colony</th><td>1 to 5 s after the arrival.</td><td>3 to 20 min after the colony is first seen.</td></tr>
     <tr><th scope="row">Expeditions and Discovery</th><td>Each return re-sent within seconds or minutes.</td><td>Each free slot re-sent at the next check, after the routine delay. In waves only with <code>Pace.Waves</code> (off by default): enough free slots, or the first free one waiting 20 to 60 min.</td></tr>
-    <tr><th scope="row">Breaks</th><td>—</td><td>Optional, see <a href="#sleep">Sleep mode</a>.</td></tr>
+    <tr><th scope="row">Breaks</th><td>None</td><td>Optional, see <a href="#sleep">Sleep mode</a>.</td></tr>
     <tr><th scope="row">Play mode</th><td>One imposed human rhythm.</td><td>A switch: Human (default, the same rhythm), Rage (every delay kept only for discretion dropped, no breaks) or Custom (the <code>Pace.*</code> settings one by one). See <a href="interface.html#ui-mode">Play mode</a>.</td></tr>
     <tr><th scope="row">You play in the game yourself</th><td>The bot played on beside you; only manual mode, through its own proxy, paused it.</td><td>When you start, cancel or speed up something in a queue that TGoat did not order in the 30 s before, the game's channel says so, without any request: the features that build or send fleets wait until you have done nothing for 10 min (<code>General.YieldWhenYouPlay</code>, on by default), then start again one by one. The Defender keeps watching and still answers an attack. See <a href="interface.html#ui-you-play">While you play</a>.</td></tr>
   </tbody>
@@ -204,12 +204,12 @@
     <tr><th scope="row">Recall to free a slot</th><td>Two waits of 5 to 15 s.</td><td>Under a second.</td></tr>
     <tr><th scope="row">Defender activity page</th><td>Before reading the attacks.</td><td>After the defence.</td></tr>
     <tr><th scope="row">Server time</th><td>Read by opening the overview again: one request per fleet send, two per Defender check. Time zone guessed from the computer's clock.</td><td>Read on every game page, with no request; the overview is read again only after 10 minutes without a page. Exact even if the computer's clock drifts.</td></tr>
-    <tr><th scope="row">AutoMine and LifeformAutoMine startup</th><td>Five pages per planet for AutoMine, three or four for LifeformAutoMine, each reading again what the other had just read.</td><td>The production queue page and the Empire view (two or three requests for the whole empire), plus two pages per planet with a lifeform, read once for both. On a simulated game of 8 planets and 4 moons: 104 reads → 47. Same decisions.</td></tr>
+    <tr><th scope="row">AutoMine and LifeformAutoMine startup</th><td>Five pages per planet for AutoMine, three or four for LifeformAutoMine, each reading again what the other had just read.</td><td>The production queue page and the Empire view (two or three requests for the whole empire), plus two pages per planet with a lifeform, read once for both. On a simulated game of 8 planets and 4 moons: 47 reads instead of 104. Same decisions.</td></tr>
     <tr><th scope="row">Research levels read by AutoResearch</th><td>Research page opened again at every pass with a free queue.</td><td>Taken from the empire read when it is less than 10 minutes old and no research can have finished since.</td></tr>
   </tbody>
 </table>
 </div>
-<p>AutoFarm needs far fewer requests too: one per probe through the galaxy view (a 30-probe pass: 309 requests → 40), one per inbox page to delete read reports (15 reports: 47 requests → 19), only the departure moon's stock before each attack, and every page of espionage messages is read. See <a href="#autofarm">AutoFarm</a>.</p>
+<p>AutoFarm needs far fewer requests too: one per probe through the galaxy view (a 30-probe pass: 40 requests instead of 309), one per inbox page to delete read reports (15 reports: 19 requests instead of 47), only the departure moon's stock before each attack, and every page of espionage messages is read. See <a href="#autofarm">AutoFarm</a>.</p>
 </details>
 <details class="feature" id="fbf-autofarm">
 <summary id="autofarm">AutoFarm (50)</summary>
@@ -240,7 +240,7 @@
     <tr><th scope="row">Reading espionage reports</th><td>Waited for the last probe to return, without limit, then read every report before the first attack.</td><td>Each report is read as its probe lands (the report is written on arrival), the nearest first, and a good target is attacked at once. When AutoFarm has no more free fleet slots than reports still on their way, it first reads those landing in the next 30 s, then the best targets take the slots; with every slot busy, it attacks when its first fleet comes back, not when the farthest probe lands. It waits 5 min at most for a probe. With the game's channel listening, a report is read a few seconds after the game announces it.</td></tr>
     <tr><th scope="row">Espionage report pages</th><td>Only the first page was read, because the game ignores the page field TBot sends.</td><td>Every page up to the first known report; if the game ignores the page number, the reading stops and the log says so.</td></tr>
     <tr><th scope="row">How probes are sent</th><td>Fleet page for each target: about ten requests.</td><td>The galaxy view's spy button, like a player: one request per target. Same checks first (fuel and reserve, sleep, attack guard, slots). A refusal sends that target through the fleet page, and so does a second espionage, which needs another count. On a simulated game, a 30-probe pass goes from 309 requests to 40.</td></tr>
-    <tr><th scope="row">Deleting read reports</th><td>One report at a time, after an inbox read for a token: two requests per report.</td><td>The read reports of a page go in one request, with the token of the page just read, like a player who ticks them and deletes them. A pass that clears 15 reports: 47 requests → 19. If that fails, they are deleted one by one, and the log says so once. Reports it did not use, and those kept for a manual attack (<code>AutoFarm.KeepReportsWithDefense</code>), stay in your inbox. With <code>AutoFarm.DeleteReports</code> off, none is deleted, and the reading stops at the first report already handled or expired.</td></tr>
+    <tr><th scope="row">Deleting read reports</th><td>One report at a time, after an inbox read for a token: two requests per report.</td><td>The read reports of a page go in one request, with the token of the page just read, like a player who ticks them and deletes them. A pass that clears 15 reports: 19 requests instead of 47. If that fails, they are deleted one by one, and the log says so once. Reports it did not use, and those kept for a manual attack (<code>AutoFarm.KeepReportsWithDefense</code>), stay in your inbox. With <code>AutoFarm.DeleteReports</code> off, none is deleted, and the reading stops at the first report already handled or expired.</td></tr>
     <tr><th scope="row">Espionage report already in the inbox (<code>AutoFarm.ProcessAllReports</code>)</th><td>The target was probed again.</td><td>When a galaxy view TGoat has just read shows a report TGoat does not know yet on a target, that report is read and judged as if it came from the inbox, then deleted, and no probe leaves. Only with <code>ProcessAllReports</code> and <code>DeleteReports</code>: without them, a report you made yourself stays yours.</td></tr>
     <tr><th scope="row">Probes and fleet slots shown by the galaxy view</th><td>Ignored: the origin's ships were read again before each espionage, and slots taken elsewhere (by you or another feature) were seen only at the next fleet list.</td><td>The probes of the selected planet and the fleet slots in use, which every galaxy view shows, are used with no extra request: fewer ship reads before probing, and AutoFarm stops before the game refuses a send for lack of a slot.</td></tr>
     <tr class="sub"><th colspan="3" scope="colgroup">Is the attack worth it</th></tr>
@@ -311,7 +311,7 @@
     <tr><th scope="row">Last free field</th><td>Planet: the Terraformer took it only when it could be built at once; otherwise a mine or a storage did, and the planet could never get a Terraformer again (it needs a free field). Moon: always kept for the Lunar Base.</td><td>Kept for the Terraformer or the Lunar Base (<code>Brain.AutoMine.KeepLastField</code>, on by default): nothing else takes it, and the report (<code>last_field_kept</code>) says what the Terraformer still needs (Energy Technology 12, a Nanite Factory) or which maximum blocks it. Off: once they cannot be built, the field goes to the next building, on a moon too.</td></tr>
     <tr><th scope="row">A build costing more than the storage</th><td><code>supply_blocked_by_setting</code>, storage not named.</td><td><code>build_exceeds_storage</code>, with the storage, its capacity and its cap.</td></tr>
     <tr><th scope="row">Stock of a waiting build</th><td>Repatriation and other spending took it.</td><td>Kept on the spot if it pays the build within <code>Brain.ReserveHours</code> (6 h) of production; always when no transport is possible; never on a celestial under attack.</td></tr>
-    <tr><th scope="row">Right after login</th><td>—</td><td>Nothing takes a celestial's stock (repatriation, cargo ships, defences, offer, discovery, supply) until each Brain queue has seen it, 15 min at most; repatriation comes back when that wait ends, not 6 to 12 h later.</td></tr>
+    <tr><th scope="row">Right after login</th><td>None</td><td>Nothing takes a celestial's stock (repatriation, cargo ships, defences, offer, discovery, supply) until each Brain queue has seen it, 15 min at most; repatriation comes back when that wait ends, not 6 to 12 h later.</td></tr>
     <tr><th scope="row">During a build</th><td>The production stored during a 30 to 70 h build (0.5 to 1.2 M) counted as surplus: repatriated, then shipped back when the build ended.</td><td>The queue keeps the build that follows, chosen with the running level, until the build ends; lifeforms may still spend that stock. During a build, each Brain queue keeps the build that follows from its first pass after login, and keeps it when an order of ships beside the build fails.</td></tr>
     <tr><th scope="row">A build's deuterium</th><td>A Brain build could spend the fleet-save fuel.</td><td>It leaves the fuel for a fleet-save of the celestial's ships, like the other spending.</td></tr>
     <tr><th scope="row">A moon build</th><td>The deuterium floor was kept twice (the build's reserve and repatriation).</td><td>Required to start, never reserved: one floor.</td></tr>
@@ -325,14 +325,14 @@
     <tr><th scope="row">Plasma priority</th><td>Faster than the slowest mine started since the start, and within 7 days.</td><td>As soon as it pays back as fast as the best mine on the account, requirements included.</td></tr>
     <tr><th scope="row">Astrophysics priority</th><td>As soon as a colony "paid back", even with free slots.</td><td>With AutoColonize: every slot taken and a profitable colony (robotics, energy, ship and ramp-up counted). Otherwise the level that opens an expedition slot, with expeditions on.</td></tr>
     <tr><th scope="row">Energy technology priority (TBot only, removed)</th><td>A setting, <code>PrioritizeEnergyTechnology</code>, compared with fusion only.</td><td>Setting removed: energy technology is chosen when it gives the cheapest energy on the account.</td></tr>
-    <tr><th scope="row">Research lab</th><td>Research waited for it; without AutoMine, research stayed blocked. On a new account, the first lab came only once it cost less than the next mine.</td><td>Research no longer waits for it. AutoResearch builds it between two researches when the queue is free; AutoMine does not raise it during a research. On a new account, the opening research order asks for lab 1 after the first mines (metal mine 5, crystal mine 3, when AutoMine's start order runs), then labs 2 and 3 as its researches need them, never above <code>Brain.AutoMine.MaxResearchLab</code>.</td></tr>
+    <tr><th scope="row">Research lab</th><td>Research waited for it; without AutoMine, research stayed blocked. On a new account, the first lab came only once it cost less than the next mine.</td><td>Research no longer waits for it. AutoResearch builds it between two researches when the queue is free; AutoMine does not raise it during a research. On a new account, the opening research order asks for lab 1 after the first mines (metal mine 5, crystal mine 3, when AutoMine's start order runs), then labs 2 and 3 as its researches need them, never above <code>Brain.AutoMine.MaxResearchLab</code>. The labs you ask for on every planet (<code>Brain.AutoMine.MinResearchLab</code>) go up together between two researches: the game refuses any lab during a research, and any research while a lab is raised.</td></tr>
     <tr><th scope="row">Research network</th><td>Could jump ahead with nothing to link.</td><td>Only when its next level links one more lab.</td></tr>
     <tr><th scope="row"><code>EnsureExpoSlots</code></th><td>Researched even with expeditions off.</td><td>Only with expeditions on.</td></tr>
     <tr><th scope="row">AutoResearch requests</th><td>About 65 per pass with 15 planets.</td><td>One during a research, about 8 otherwise. Everything at its maximum: stopped until the settings are next saved.</td></tr>
-    <tr><th scope="row">Order of spenders</th><td>— (no reserve)</td><td>A setting (<code>Brain.SpendingPriority</code>): each feature leaves the reserve of the features ranked before it; by default buildings and research, then lifeforms, then cargo ships and defences, then the offer, then discovery.</td></tr>
+    <tr><th scope="row">Order of spenders</th><td>No reserve.</td><td>A setting (<code>Brain.SpendingPriority</code>): each feature leaves the reserve of the features ranked before it; by default buildings and research, then lifeforms, then cargo ships and defences, then the offer, then discovery.</td></tr>
     <tr><th scope="row">Building requirements</th><td>Not respected for the terraformer, the fusion reactor and the lunar shipyard.</td><td>Respected: terraformer after nanites 1, fusion reactor after energy technology 3, lunar shipyard after robotics 2.</td></tr>
     <tr><th scope="row">Nanite factory</th><td>Built whenever it took under an hour.</td><td>Only when a queue is the bottleneck (see Facilities).</td></tr>
-    <tr><th scope="row">New planets and moons</th><td>—</td><td>Every Brain feature picks them up and plans again when your celestials change.</td></tr>
+    <tr><th scope="row">New planets and moons</th><td>None</td><td>Every Brain feature picks them up and plans again when your celestials change.</td></tr>
     <tr><th scope="row">Supply from several origins</th><td>The moon's stock rounded wrong, partial deliveries, the target's resources subtracted twice.</td><td>Fixed.</td></tr>
   </tbody>
 </table>
@@ -353,9 +353,9 @@
     <tr><th scope="row">Refusals</th><td>Stopped until restart with "raise the Max* levels", even while waiting.</td><td>Stops only when every building is at its cap, and the line names the caps. Waits for energy, population or research, and buildings below their cap that are not needed now (<code>lifeform_not_needed</code>, each with its reason), are retried at the interval.</td></tr>
     <tr><th scope="row">Planets set aside</th><td>Low crystal mine, nothing to build or no lifeform: never looked at again before a restart.</td><td>All checked at each interval; without a lifeform, every 3 to 6 h.</td></tr>
     <tr><th scope="row">Robotics and nanites</th><td>The queue restarted before AutoMine could start them.</td><td>It gives way to them for up to 30 min.</td></tr>
-    <tr><th scope="row">Building too long to pay</th><td>—</td><td>When a supply flight can fund the build (Brain and <code>LifeformAutoMine</code> transports on, origin other than the planet, or several origins), a building the planet cannot pay within <code>Brain.ReserveHours</code> gives way to the next one.</td></tr>
+    <tr><th scope="row">Building too long to pay</th><td>None</td><td>When a supply flight can fund the build (Brain and <code>LifeformAutoMine</code> transports on, origin other than the planet, or several origins), a building the planet cannot pay within <code>Brain.ReserveHours</code> gives way to the next one.</td></tr>
     <tr><th scope="row">Research during a technology building upgrade</th><td>Order refused by the game.</td><td>Research waits for the upgrade to end.</td></tr>
-    <tr><th scope="row">Research slots</th><td>Only technologies already at level 1 were raised.</td><td>An open slot starts at level 1; <code>MaxTechsXX</code> at 0 leaves it to you. Default cap 15 → 10.</td></tr>
+    <tr><th scope="row">Research slots</th><td>Only technologies already at level 1 were raised.</td><td>An open slot starts at level 1; <code>MaxTechsXX</code> at 0 leaves it to you. Default cap 10 instead of 15.</td></tr>
     <tr><th scope="row">Research choice</th><td>Cheapest first among the open slots.</td><td>Production technologies (and the Collector enhancement on a Collector account) judged by their payback in days, gain counted on every planet's production, against <code>MaxDaysOfInvestmentReturn</code>; the others afterwards, cheapest first: with no computable return, they go up to <code>MaxResearchLevel</code> (10 by default). Another class's enhancement: never.</td></tr>
     <tr><th scope="row">Research all at its caps</th><td>Stopped until restart.</td><td>Stops only once all 18 slots are open; otherwise checked again in 11 to 13 h.</td></tr>
     <tr><th scope="row">Energy in a level's payback</th><td>Satellites at risk factor 1.</td><td>At the price counted for mines: cheapest source AutoMine allows, satellites at their risk factor (2 by default).</td></tr>
@@ -568,7 +568,7 @@
   <caption class="sr-only">IAS: TBot 3.6 compared with TGoat</caption>
   <thead><tr><th scope="col">Topic</th><th scope="col">Before: TBot 3.6</th><th scope="col">Now: TGoat</th></tr></thead>
   <tbody>
-    <tr><th scope="row">IAS, the Interstellar Anomaly Scanner of Project Orion (<code>IAS</code>, off by default)</th><td>Did not exist.</td><td>TGoat raises the sum of your anomaly scanners to <code>AnomalyLevel</code> (10), always on the lowest scanner, from what the Brain's reserves leave. It makes lithium from the food your population does not eat first, then metal, deuterium and crystal only to keep <code>Lithium.ReserveHours</code> (6) hours in stock. It scans when a discovery slot is free and the lithium covers the claims to come, values each card in metal against its claims, its share of the scan, the fuel and the expected losses, and plays the best one whose return reaches <code>MinReturn</code> (2). PvE only by default (<code>PvP</code> off). Deliveries get cargo ships only; combats get the cheapest fleet that wins every simulated wave (<code>CombatMargin</code>, 25%). Suggest by default: each mission is proposed first. Rewards are claimed wave by wave with lithium, never dark matter. No mission holds through your sleep or a break, except a PvE delivery with <code>AllowDuringSleep</code>. Once a mission unlocks it, the Control Center is built level by level, the lowest first, only when a level pays back within <code>ControlCenter.PaybackDays</code> (60) from what its kind of reward brought in over the last 14 days. Two options, off by default: <code>LateDeparture</code> sends the fleet later or slower so that a shorter holding step covers it, and <code>BuyDiscoverySlot</code> buys one more discovery slot when the measured profit pays it back within <code>PaybackDays</code> (30).</td></tr>
+    <tr><th scope="row">IAS, the Interstellar Anomaly Scanner of Project Orion (<code>IAS</code>, off by default)</th><td>Did not exist.</td><td>TGoat raises the sum of your anomaly scanners to <code>AnomalyLevel</code> (10), always on the lowest scanner. A level that delays AutoMine by at most <code>BuildAhead</code> (10 minutes) goes before it, in the queue and on the stock; a longer one waits for what the Brain's reserves leave. It makes lithium from the food your population does not eat first, then metal, deuterium and crystal only to keep <code>Lithium.ReserveHours</code> (6) hours in stock. It scans when a discovery slot is free and the lithium covers the claims to come, values each card in metal against its claims, its share of the scan, the fuel and the expected losses, and plays the best one whose return reaches <code>MinReturn</code> (2). PvE only by default (<code>PvP</code> off). Deliveries get cargo ships only; combats get the cheapest fleet that wins every simulated wave (<code>CombatMargin</code>, 25%). Suggest by default: each mission is proposed first. Rewards are claimed wave by wave with lithium, never dark matter; with <code>FromMoon</code> (off), TGoat scans from the moon and they land there, out of sight of phalanxes. No mission holds through your sleep or a break, except a PvE delivery with <code>AllowDuringSleep</code>. Once a mission unlocks it, the Control Center is built level by level, the lowest first, only when a level pays back within <code>ControlCenter.PaybackDays</code> (60) from what its kind of reward brought in over the last 14 days. Two options, off by default: <code>LateDeparture</code> sends the fleet later or slower so that a shorter holding step covers it, and <code>BuyDiscoverySlot</code> buys one more discovery slot when the measured profit pays it back within <code>PaybackDays</code> (30).</td></tr>
     <tr><th scope="row">Going back after a dodge (<code>IAS.ReturnAfterDodge</code>, 0 by default)</th><td>Did not exist.</td><td>When TGoat recalled a fleet from a PvP anomaly before a player's attack, it sends a fleet back for the waves left, this many times per anomaly at most. An attack goes home right after its fight, so the fleet is timed to land a few seconds after it: no wave is lost when the ships are at hand. The fleet is picked as for a first send, judged on the waves left only, then watched and recalled like the first.</td></tr>
     <tr><th scope="row">Who comes to a PvP anomaly (<code>IAS.RecallOnJoin</code>, off)</th><td>Did not exist.</td><td>TGoat reads what each other player's fleet comes to do: attack, join on the same mission as yours, or spy with probes. Only an attack makes it recall your fleet, and not one that lands before your fleet arrives. <code>IAS.RecallOnJoin</code> also recalls it for a player who joins.</td></tr>
     <tr><th scope="row">Facing an attack on a PvP anomaly (<code>IAS.RecallLead</code>, <code>IAS.Stand</code>, both off)</th><td>Did not exist.</td><td>Probes of another player on your anomaly make TGoat read the IAS Missions tab every minute for an hour. Before an attack, <code>IAS.RecallLead</code> keeps your fleet for a wave that lands first and recalls it at the second, and <code>IAS.Stand</code> keeps it when it wins the simulated fight. The Defender follows these choices.</td></tr>
@@ -697,11 +697,11 @@
   <tbody>
     <tr><th scope="row">Settings reload</th><td>Every feature restarted and lost its pace.</td><td>Only the features whose section changed restart. The Defender is never stopped.</td></tr>
     <tr><th scope="row">Crash in one feature</th><td>Stopped the instance.</td><td>Logged; the feature restarts.</td></tr>
-    <tr><th scope="row">Reasons</th><td>—</td><td>Every decision carries a short reason code. See <a href="interface.html#ui-reasons">Reasons</a>.</td></tr>
+    <tr><th scope="row">Reasons</th><td>None</td><td>Every decision carries a short reason code. See <a href="interface.html#ui-reasons">Reasons</a>.</td></tr>
     <tr><th scope="row">Starting or stopping a feature</th><td><code>/stopX</code> stopped the worker until the next wake-up or settings reload, which restarted it.</td><td>Turning on or off holds whatever the setting says, through reloads, sleep, breaks, reconnections and a restart of TGoat, until "Follow the setting" (<code>/followsetting</code>), a write of <code>X.Active</code> or the end of an optional duration (<code>/stopautofarm 4h</code>). The settings do not change; the interface shows the state you chose and the setting. <a href="interface.html#feature-switch">Details</a>.</td></tr>
     <tr><th scope="row">Telegram and Discord notifications</th><td>Sent synchronously: a slow Telegram (up to 30 s per channel) blocked the feature that sent the notification.</td><td>Queued in the background, in order. The queue is flushed within 10 s when the instance stops.</td></tr>
     <tr><th scope="row">Slot priority, Settings page</th><td>Six number fields (1, 2, 3, 4, 10, 99) to compare in your head.</td><td>A list in effective order, reordered by dragging or arrows, with ties and a sentence "When fleet slots run short: ..."; a hand-edited file keeps its numbers until the order changes. See <a href="interface.html#ui-priorities">Priority lists</a>.</td></tr>
-    <tr><th scope="row">Spending priority, Settings page</th><td>—</td><td>The same kind of list (<code>Brain.SpendingPriority</code>).</td></tr>
+    <tr><th scope="row">Spending priority, Settings page</th><td>None</td><td>The same kind of list (<code>Brain.SpendingPriority</code>).</td></tr>
     <tr><th scope="row">A feature's notification</th><td>No feature named; a few messages had a name typed in front.</td><td>Every notification names its feature: in bold on Telegram, in the title on Discord ("Directives · Action completed"). TGoat's own messages are unchanged.</td></tr>
     <tr><th scope="row">Game session lost again and again</th><td>Up to 10 logins in 4 minutes, silently.</td><td>At most 3 automatic logins in 30 minutes, then one notification with the number of losses and the time of the next login; at most one per half hour.</td></tr>
     <tr><th scope="row">Project Orion (30 November 2026)</th><td>Did not exist.</td><td>TGoat reads past Project Orion: anomalies are never targets, an attack on your fleet at an anomaly is told apart from an attack on a planet, and a building TGoat does not know in a production queue no longer hides the queue. It tells you when a reward waits (<code>Notifications.IASReward</code>, first named <code>Notifications.OrionReward</code>, a name still read). It never plays IAS<span data-paid="orion"> unless you turn <a href="#fbf-orion">IAS</a> on</span>.</td></tr>
@@ -726,8 +726,8 @@
     <tr><th scope="row">Deploy and Switch</th><td>Announced success even when it failed.</td><td>Report the real result.</td></tr>
     <tr><th scope="row"><code>/build</code></th><td>Did not work for defences.</td><td>Works for defences.</td></tr>
     <tr><th scope="row"><code>/wakeup</code> on an awake instance, <code>/cancelghostsleep</code> with nothing to cancel</th><td>An error.</td><td>A plain answer.</td></tr>
-    <tr><th scope="row"><code>/ping</code></th><td>No version.</td><td>Answers "Pong, TGoat 0.2.1". The regular sign of life also gives the version.</td></tr>
-    <tr><th scope="row">Discord webhook (<code>DiscordWebhook.Active</code>)</th><td>—</td><td>Posts as "TGoat" unless you set <code>DiscordWebhook.Username</code>.</td></tr>
+    <tr><th scope="row"><code>/ping</code></th><td>No version.</td><td>Answers "Pong, TGoat 0.3.0". The regular sign of life also gives the version.</td></tr>
+    <tr><th scope="row">Discord webhook (<code>DiscordWebhook.Active</code>)</th><td>None</td><td>Posts as "TGoat" unless you set <code>DiscordWebhook.Username</code>.</td></tr>
     <tr><th scope="row">Discord bot</th><td>None.</td><td>Every Telegram command. See <a href="discord.html#discord">Discord bot</a>.</td></tr>
   </tbody>
 </table>
@@ -743,12 +743,12 @@
   <tbody>
     <tr><th scope="row">Console line</th><td><code>[17:56:25.123 INF Main|Defender] No attack in progress</code>, the whole line in the level's colour.</td><td><code>17:56:25  Defender      No attack in progress</code>: ⚠ for a warning, ✖ for an error, debug dimmed, each feature's name in its own colour; long messages wrap to the window with their reasons below; the instance name only when several run; data in bold. <code>Logging.Style</code> gives the Levels or TBot layout, <code>Logging.Colours</code> fewer colours or none.</td></tr>
     <tr><th scope="row">Message that starts with its feature's name</th><td>The name twice.</td><td>Shown once: the console, <code>TGoat.log</code> and the Logs page drop the prefix; <code>TGoat.csv</code> and the API keep the message as logged.</td></tr>
-    <tr><th scope="row">Windows console</th><td>Colours only; symbols never checked.</td><td>⚠ ✖ › · where the console shows them (Windows Terminal, Windows 11 console, UTF-8 terminals), <code>! x &gt; .</code> elsewhere; <code>NO_COLOR</code> turns colours off.</td></tr>
+    <tr><th scope="row">Windows console</th><td>Colours only; symbols never checked.</td><td>⚠ ✖ • · where the console shows them (Windows Terminal, Windows 11 console, UTF-8 terminals), <code>! x - .</code> elsewhere; <code>NO_COLOR</code> turns colours off.</td></tr>
     <tr><th scope="row"><code>TGoat.log</code></th><td>Old TBot line with date.</td><td>The chosen style with date and zone; the TBot style keeps the old line. A style change keeps the file.</td></tr>
     <tr><th scope="row">Logs page</th><td>Columns time, level, instance, sender.</td><td>The console's layout and colours, updated as soon as <code>tgoat.json</code> changes; <strong>Colours</strong> picks a feature's colour.</td></tr>
-    <tr><th scope="row">Messages and senders</th><td>—</td><td>Every message is a full sentence. Senders: <code>TGoat</code>, <code>Instance</code>, <code>Game</code>, and one per feature.</td></tr>
+    <tr><th scope="row">Messages and senders</th><td>None</td><td>Every message is a full sentence. Senders: <code>TGoat</code>, <code>Instance</code>, <code>Game</code>, and one per feature.</td></tr>
     <tr><th scope="row">Number of lines</th><td>More noise.</td><td>One line per fleet sent, per failed request and per pass. <code>log/TGoat.csv</code> has <code>instance</code> and <code>fields</code> columns.</td></tr>
-    <tr><th scope="row">Logs page history</th><td>—</td><td>The last <code>WebUI.MaxLogsToShow</code> lines (2,000), repeats grouped ("×N"), warnings kept apart.</td></tr>
+    <tr><th scope="row">Logs page history</th><td>None</td><td>The last <code>WebUI.MaxLogsToShow</code> lines (2,000), repeats grouped ("×N"), warnings kept apart.</td></tr>
   </tbody>
 </table>
 </div>
@@ -774,8 +774,8 @@
   <thead><tr><th scope="col">Topic</th><th scope="col">Before: TBot 3.6</th><th scope="col">Now: TGoat</th></tr></thead>
   <tbody>
     <tr><th scope="row">Settings of an account that has grown</th><td>TBot had no setup assistant: the defaults, written for a new account, stayed until the player changed them one by one.</td><td>At most seven questions filled in from the account, then a plan by theme with a reason built from the account's numbers. Each theme is applied or skipped with one click, and nothing is written without a click.</td></tr>
-    <tr><th scope="row">Your values and profiles</th><td>—</td><td>A value you set yourself changes only if you tick "Use the proposed value". A setting decided by an active profile is left alone.</td></tr>
-    <tr><th scope="row">Going back</th><td>—</td><td>Each Apply is one settings-history revision with the source "assistant": restore the previous version.</td></tr>
+    <tr><th scope="row">Your values and profiles</th><td>None</td><td>A value you set yourself changes only if you tick "Use the proposed value". A setting decided by an active profile is left alone.</td></tr>
+    <tr><th scope="row">Going back</th><td>None</td><td>Each Apply is one settings-history revision with the source "assistant": restore the previous version.</td></tr>
   </tbody>
 </table>
 </div>
@@ -789,9 +789,9 @@
   <tbody>
     <tr><th scope="row">Value equal to TBot's old default, when the default changed</th><td>Kept and only flagged (about forty in the sample file).</td><td>Replaced by the new default, with one report line per setting. Exception: <code>AutoHarvest.MinimumResourcesOwnDF</code> (300), kept and flagged.</td></tr>
     <tr><th scope="row">Template values reset (second batch)</th><td>Kept as a choice: 1000 and 10000 expedition ships (<code>MinPrimaryToSend</code>, <code>PrimaryToKeep</code>), the lifeform research caps <code>MaxTechs12</code> to <code>MaxTechs36</code>, and <code>ArtifactStorage.ResumeBelow</code> 3000.</td><td>Reset to TGoat's defaults, one report line each. A cap of 0 ("never research") in the template, which was not a choice, becomes 10 as well. 19 more settings in the sample file, so 64 are reset and 45 kept.</td></tr>
-    <tr><th scope="row">Half of an interval</th><td>—</td><td>Kept, and flagged, if resetting it would leave a fixed pause.</td></tr>
-    <tr><th scope="row">Converted settings</th><td>—</td><td><code>Abandon.MinFields</code> copied into each zone when abandon was on; an active <code>IntensiveResearch</code> → <code>ParallelTries</code>; <code>DefenceToReach</code> quantities → <code>Ratio</code>, TBot's sample quantities giving TGoat's mix.</td></tr>
-    <tr><th scope="row">Profiles</th><td>—</td><td>Never reset to defaults. Their defence mix counts only the defences they name; their zones without a threshold are flagged.</td></tr>
+    <tr><th scope="row">Half of an interval</th><td>None</td><td>Kept, and flagged, if resetting it would leave a fixed pause.</td></tr>
+    <tr><th scope="row">Converted settings</th><td>None</td><td><code>Abandon.MinFields</code> copied into each zone when abandon was on; an active <code>IntensiveResearch</code> becomes <code>ParallelTries</code>; <code>DefenceToReach</code> quantities become <code>Ratio</code>, TBot's sample quantities giving TGoat's mix.</td></tr>
+    <tr><th scope="row">Profiles</th><td>None</td><td>Never reset to defaults. Their defence mix counts only the defences they name; their zones without a threshold are flagged.</td></tr>
   </tbody>
 </table>
 </div>
@@ -858,8 +858,8 @@
   <thead><tr><th scope="col">Topic</th><th scope="col">Before: TBot 3.6</th><th scope="col">Now: TGoat</th></tr></thead>
   <tbody>
     <tr><th scope="row">Check at sign-in (captcha, two-factor)</th><td>TBot's login failed when its solver could not pass the check, and two-factor could not be answered.</td><td><a href="start.html#browser-login">Sign in with your browser</a> or <code>tgoat login</code> opens your browser on the Gameforge login: you pass the check, and TGoat keeps the session token. Copying the token by hand still works.</td></tr>
-    <tr><th scope="row">TGoat on a server (VPS)</th><td>—</td><td><code>tgoat login --to</code> on your own computer opens your browser. Its traffic leaves through the server (and its proxy), and a one-time code from the web interface links the two. See <a href="start.html#remote-login">TGoat on another computer</a>.</td></tr>
-    <tr><th scope="row">Sign-in through the account's proxy</th><td>—</td><td>The sign-in browser goes through the account's HTTP or SOCKS5 proxy, password included, and nothing is left behind.</td></tr>
+    <tr><th scope="row">TGoat on a server (VPS)</th><td>None</td><td><code>tgoat login --to</code> on your own computer opens your browser. Its traffic leaves through the server (and its proxy), and a one-time code from the web interface links the two. See <a href="start.html#remote-login">TGoat on another computer</a>.</td></tr>
+    <tr><th scope="row">Sign-in through the account's proxy</th><td>None</td><td>The sign-in browser goes through the account's HTTP or SOCKS5 proxy, password included, and nothing is left behind.</td></tr>
   </tbody>
 </table>
 </div>
@@ -872,23 +872,24 @@
   <thead><tr><th scope="col">Topic</th><th scope="col">Before: TBot 3.6</th><th scope="col">Now: TGoat</th></tr></thead>
   <tbody>
     <tr><th scope="row">New version</th><td>TBot: you learned about it elsewhere and updated by hand.</td><td>TGoat checks GitHub shortly after starting, then about every 6 hours, and tells you once per version (web interface, Telegram, Discord). <code>Update.Mode</code>: Notify (default), Install (installs by itself at a quiet moment, with no attack or fleet-save under way) or Never (never contacts GitHub).</td></tr>
-    <tr><th scope="row">Trust</th><td>—</td><td>A version is installed only if the signature of its checksums matches the key built into TGoat, its archive has the signed checksum, and it is newer: never an older one. A release that could not be verified is reported without its name or a link, and never installed.</td></tr>
-    <tr><th scope="row">A version that does not start</th><td>—</td><td>After two failed starts in a row, the previous version comes back by itself, and you are told.</td></tr>
+    <tr><th scope="row">Trust</th><td>None</td><td>A version is installed only if the signature of its checksums matches the key built into TGoat, its archive has the signed checksum, and it is newer: never an older one. A release that could not be verified is reported without its name or a link, and never installed.</td></tr>
+    <tr><th scope="row">A version that does not start</th><td>None</td><td>After two failed starts in a row, the previous version comes back by itself, and you are told.</td></tr>
   </tbody>
 </table>
 </div>
 <p>How it works and how to roll back by hand: <a href="start.html#updates">Updates</a>.</p>
 </details>
 <details class="feature" id="fbf-webui">
-<summary>Web interface (3)</summary>
+<summary>Web interface (4)</summary>
 <div class="table-wrap" role="region" aria-label="Web interface, before and now" tabindex="0">
 <table class="bn">
   <caption class="sr-only">Web interface: TBot 3.6 compared with TGoat</caption>
   <thead><tr><th scope="col">Topic</th><th scope="col">Before: TBot 3.6</th><th scope="col">Now: TGoat</th></tr></thead>
   <tbody>
     <tr><th scope="row">Sign-in</th><td>None: whoever reached the port controlled the accounts.</td><td>A password (and optionally an authenticator app or passkeys, or a passkey alone with <code>WebUI.PasskeyAlone</code>) as soon as another computer can reach the interface or the game proxy (<code>WebUI.SignIn</code> Auto), set with <code>tgoat webui password</code>; never a default password. See <a href="start.html#webui-signin">Sign-in to the web interface</a>.</td></tr>
-    <tr><th scope="row">Docker</th><td>—</td><td>An image, <code>ghcr.io/ronnie32/tgoat</code> (amd64 and arm64), built from the signed release archives, with a <code>docker-compose.yml</code> to copy and an optional Caddy service for HTTPS on your domain. In it, the interface always asks for a password, and new versions are announced, never installed. See <a href="start.html#docker">Run TGoat in Docker</a>.</td></tr>
-    <tr><th scope="row">Profile sharing</th><td>—</td><td>A profile, or an instance's current settings, is shared as a <code>TGOAT1-</code> code or a <code>.tgoat-profile.json</code> file (<code>/profile export</code> on Telegram and Discord), never with a coordinate: each celestial it names becomes a place (A, B…, a moon or a planet, with the settings that use it and the author's note), and an AutoFarm range becomes "N systems around place A"; never the personal settings (sleep times, trusted players, colonization zones, titles) or anything of the account. Import has you pick a celestial for each place (a suggestion is preselected, or "automatic") and first shows what it would change on the chosen instance, what is left out and why, the fit to the class and speeds, and what the assistant would change; it creates a new profile. An online library, with no account, lets you search, vote, report and publish (<code>Community.Mode</code>, <code>Community.URL</code>). See <a href="settings.html#sharing-profiles">Sharing profiles</a>.</td></tr>
+    <tr><th scope="row">Docker</th><td>None</td><td>An image, <code>ghcr.io/ronnie32/tgoat</code> (amd64 and arm64), built from the signed release archives, with a <code>docker-compose.yml</code> to copy and an optional Caddy service for HTTPS on your domain. In it, the interface always asks for a password, and new versions are announced, never installed. See <a href="start.html#docker">Run TGoat in Docker</a>.</td></tr>
+    <tr><th scope="row">Settings added by an update</th><td>Nothing pointed them out.</td><td>Marked <strong>New</strong> in the Settings page, with their number on its link, until you mark them as read or change them.</td></tr>
+    <tr><th scope="row">Profile sharing</th><td>None</td><td>A profile, or an instance's current settings, is shared as a <code>TGOAT1-</code> code or a <code>.tgoat-profile.json</code> file (<code>/profile export</code> on Telegram and Discord), never with a coordinate: each celestial it names becomes a place (A, B…, a moon or a planet, with the settings that use it and the author's note), and an AutoFarm range becomes "N systems around place A"; never the personal settings (sleep times, trusted players, colonization zones, titles) or anything of the account. Import has you pick a celestial for each place (a suggestion is preselected, or "automatic") and first shows what it would change on the chosen instance, what is left out and why, the fit to the class and speeds, and what the assistant would change; it creates a new profile. An online library, with no account, lets you search, vote, report and publish (<code>Community.Mode</code>, <code>Community.URL</code>). See <a href="settings.html#sharing-profiles">Sharing profiles</a>.</td></tr>
   </tbody>
 </table>
 </div>
@@ -896,13 +897,13 @@
 </section>
 
 <footer>
-  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/changes.html</code> in the project. Build 0.2.1. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
+  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/changes.html</code> in the project. Build 0.3.0. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
 </footer>
 
 </main>
 </div>
 
-<a class="to-top" href="#toc">↑ On this page</a>
+<a class="to-top" href="#toc">On this page</a>
 <script>
 (function () {
   var input = document.getElementById('change-filter-input');

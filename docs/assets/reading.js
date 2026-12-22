@@ -190,7 +190,7 @@
     // On a phone the table of contents sits at the top: go there. With the
     // sidebar, or with no table of contents, go back to the top.
     var toToc = toc && !wide.matches && tocHref === '#toc';
-    toTop.textContent = toToc ? '↑ On this page' : '↑ Back to top';
+    toTop.textContent = toToc ? 'On this page' : 'Back to top';
     toTop.setAttribute('data-mode', toToc ? 'toc' : 'top');
   }
   toTop.addEventListener('click', function (e) {
