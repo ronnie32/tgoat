@@ -12,6 +12,33 @@ stable version. New features come first in alphas of the next version
 `config/` and `data/` folders before replacing the program. The full guide is [docs/index.html](docs/index.html), and its
 [Known limits](docs/limits.html#limits) section lists what is missing.
 
+## [0.3.1] - 2026-12-26
+
+TGoat can start with Windows, and two faults reported by players are fixed.
+
+### Added
+
+- TGoat can start with Windows: on the Settings page, choose **TGoat
+  (tgoat.json)**, then **Start with Windows** (`StartWithWindows.Active`, off by
+  default). It starts when you sign in to Windows, with the options of its last
+  start and without the Task Scheduler. The page tells you when Windows itself
+  keeps TGoat off. Nothing starts before you sign in, for example after a power
+  cut. See the [guide](docs/start.html#autostart).
+
+### Fixed
+
+- Fleets leave again when the game refuses its lifeform bonuses page ("An error
+  has occured!"). The game refuses it from some planets, and not always the same
+  ones, and TGoat then sent no fleet from them: no expedition, transport or
+  fleet-save. A send no longer needs that page. TGoat reads it from another
+  planet, since the bonuses are the same for the whole account, and keeps the
+  last ones it read, even after a restart. If every planet refuses, it warns you
+  once and asks again every hour.
+- The pictures of the game no longer go missing after some hours in the OGame
+  page of TGoat, such as the buttons of a message or the items. With a password
+  on the web interface, the access to these pictures ended after 12 hours while
+  the page itself still worked; reloading the page from TGoat brought them back.
+
 ## [0.3.0] - 2026-12-22
 
 A new interface, drawn as the instruments of a ship, with a new 3D and less

@@ -32,7 +32,7 @@
     </ul>
   </nav>
   <aside class="alpha-banner" role="note" aria-label="Warning">
-    <p><strong>TGoat 0.3.0.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="#alpha">Read the warnings before you start.</a></p>
+    <p><strong>TGoat 0.3.1.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="#alpha">Read the warnings before you start.</a></p>
   </aside>
 </div>
 
@@ -49,6 +49,7 @@
       <ol>
         <li><a href="#cli">Commands and options</a></li>
         <li><a href="#files">Where files live</a></li>
+        <li><a href="#autostart">Start with Windows</a></li>
       </ol>
     </li>
     <li><a href="#docker">Run TGoat in Docker</a>
@@ -202,6 +203,16 @@
 </div>
 <p><code>&lt;id&gt;</code> names the instance's file and data folder.</p>
 </details>
+
+<h3 id="autostart">Start with Windows</h3>
+<p>On the Settings page, choose <strong>TGoat (tgoat.json)</strong>, open <strong>Start with Windows</strong>, turn it on and save. TGoat then starts when you sign in to Windows, with the options of its last start, and your accounts play again. The line under the switch says what Windows will do.</p>
+<ul>
+  <li><strong>You need no scheduled task and no shortcut.</strong> If you made one, remove it: a second TGoat on the same folder stops at once.</li>
+  <li><strong>Nothing starts on the sign-in screen of Windows.</strong> After a power cut, TGoat waits for you to sign in. After an update, Windows can sign you in by itself if you allow it in Windows Settings, <strong>Accounts</strong>, <strong>Sign-in options</strong>.</li>
+  <li><strong>If TGoat is off in Windows Settings</strong> (<strong>Apps</strong>, <strong>Startup</strong>), turn it on again there: TGoat never overrides that choice, and tells you.</li>
+  <li><strong>If you move the folder</strong>, start TGoat once from its new place. It corrects the entry.</li>
+</ul>
+<p>On Linux and macOS, use the service manager of the system, such as systemd. In Docker, the <code>restart</code> line of the compose file does it.</p>
 </section>
 
 <section aria-labelledby="docker">
@@ -431,7 +442,7 @@ sha256sum --ignore-missing -c checksums.txt</code></pre>
 </section>
 
 <footer>
-  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/start.html</code> in the project. Build 0.3.0. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
+  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/start.html</code> in the project. Build 0.3.1. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
 </footer>
 
 </main>

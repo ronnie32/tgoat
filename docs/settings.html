@@ -32,7 +32,7 @@
     </ul>
   </nav>
   <aside class="alpha-banner" role="note" aria-label="Warning">
-    <p><strong>TGoat 0.3.0.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
+    <p><strong>TGoat 0.3.1.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
   </aside>
 </div>
 
@@ -108,7 +108,7 @@
 </div>
 </details>
 <details>
-<summary>All new settings (123)</summary>
+<summary>All new settings (124)</summary>
 <div class="table-wrap" role="region" aria-label="New settings" tabindex="0">
 <table class="wide">
   <caption class="sr-only">Settings added by the November 2026 reviews</caption>
@@ -233,6 +233,7 @@
     <tr><th scope="row"><code>Logging.Style</code> (<code>tgoat.json</code>)</th><td>Readable</td><td>How a log line looks in the console, <code>TGoat.log</code> and the Logs page: Readable (time, instance / feature, the message; in a terminal, long messages wrap with their reasons below), Levels (<code>[Warning]</code>) or TBot (<code>[17:56:25 INF Main|Directives]</code>). Applies at once.</td></tr>
     <tr><th scope="row"><code>Logging.Colours</code> (<code>tgoat.json</code>)</th><td>Levels and features</td><td>Levels and features, Levels only, or None. The <code>NO_COLOR</code> environment variable turns the console colours off.</td></tr>
     <tr><th scope="row"><code>Logging.FeatureColours</code> (<code>tgoat.json</code>)</th><td>empty</td><td>A feature's colour instead of the one TGoat gives it. Pick it on the Logs page, under <strong>Colours</strong>.</td></tr>
+    <tr><th scope="row"><code>StartWithWindows.Active</code> (<code>tgoat.json</code>)</th><td>false</td><td>Starts TGoat when you sign in to Windows. Only shown on Windows, outside a container or a service. See <a href="start.html#autostart">Start with Windows</a>.</td></tr>
     <tr><th scope="row"><code>Update.Mode</code> (<code>tgoat.json</code>)</th><td>Notify</td><td>New versions from GitHub: Notify (tells you once, Install button in the web interface), Install (installs by itself at a quiet moment) or Never (never contacts GitHub). In the Docker image, Install works as Notify: pull the new image (<a href="start.html#docker-update">how</a>). See <a href="start.html#updates">Updates</a>.</td></tr>
     <tr><th scope="row"><code>Community.Mode</code> (<code>tgoat.json</code>)</th><td>On</td><td>The online library of shared profiles. On: the Community view lists them and you can publish yours. Off: the view is hidden and TGoat never contacts the library; sharing by code or file still works. See <a href="#sharing-profiles">Sharing profiles</a>.</td></tr>
     <tr><th scope="row"><code>Community.URL</code> (<code>tgoat.json</code>)</th><td>TGoat's library</td><td>HTTPS address of the library. Change it only for a library you host yourself.</td></tr>
@@ -333,7 +334,7 @@
 </section>
 
 <footer>
-  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/settings.html</code> in the project. Build 0.3.0. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
+  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/settings.html</code> in the project. Build 0.3.1. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
 </footer>
 
 </main>

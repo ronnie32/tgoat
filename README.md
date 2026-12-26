@@ -8,7 +8,7 @@ TGoat is a bot that plays your OGame accounts. It is the successor of TBot 3.6 a
 
 [![The cockpit of TGoat, moored at a planet: the planet and the docked ships through the window, a hologram of the space around the ship, and the fleets, the fleet slots and the stock on the dashboard](docs/img/deck-cockpit.webp)](https://ronnie32.github.io/tgoat/interface.html#ui-cockpit)
 
-> **Stable: `0.3.0`**, with a new interface, a cockpit in 3D, and IAS, the anomalies of Project Orion. Back up `config/` and `data/` before each update. Using a bot breaks OGame's rules (Gameforge's terms of use): your account can be banned. Use it at your own risk, ideally on a secondary account, and start with every feature off.
+> **Stable: `0.3.1`**, with a new interface, a cockpit in 3D, and IAS, the anomalies of Project Orion. Back up `config/` and `data/` before each update. Using a bot breaks OGame's rules (Gameforge's terms of use): your account can be banned. Use it at your own risk, ideally on a secondary account, and start with every feature off.
 
 ## What it does
 
