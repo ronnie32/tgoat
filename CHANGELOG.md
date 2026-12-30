@@ -12,6 +12,89 @@ stable version. New features come first in alphas of the next version
 `config/` and `data/` folders before replacing the program. The full guide is [docs/index.html](docs/index.html), and its
 [Known limits](docs/limits.html#limits) section lists what is missing.
 
+## [0.4.0] - 2026-12-30
+
+Most of this version comes from your suggestions: a page for your phone, the
+fleet slots shown by feature, colonies in a burst, and more choices for the
+Brain, the jump gate and IAS.
+
+### Added
+
+- Pocket, a light page made for a phone (`/pocket`): every account on one
+  screen, with the attacks, the fleet slots, the resources, what comes next and
+  what is stuck. You can wake an account or put it to sleep from there, and add
+  the page to your home screen. It loads no map and no 3D. See the
+  [guide](docs/interface.html#ui-pocket).
+- The Map shows which feature the free fleet slots are kept for: they are
+  hatched in its colour. **Fleet slots by feature** lists, first served first,
+  what each feature uses, what is kept for it and its maximum.
+- Colonize can send its ships in a burst (`AutoColonize.Burst`, off by default):
+  they land 30 to 60 seconds apart, even for one free planet slot. Each colony
+  is judged as soon as it is founded, and dropped before the next ship lands if
+  its fields or temperature do not fit. The first one that fits is kept, and the
+  ships no longer needed are recalled. It needs the abandon option, and it is
+  easier to spot than a player's pace.
+- Colonize can leave from several planets and moons
+  (`AutoColonize.OtherOrigins`): each ship leaves from the nearest one that has
+  a colony ship ready.
+- One supply flight can pay for several buildings
+  (`Brain.Transports.BuildingsPerFlight`, 1 by default, up to 10): it also
+  brings the resources of the buildings that come next on the planet. They are
+  kept for those buildings and never sent back.
+- The jump gate can leave moons alone (`Brain.AutoFleetJumpGate.Exclude`): a
+  moon in this list never sends its ships.
+- IAS deliveries can use one kind of cargo ship (`IAS.CargoType`): large cargos
+  only, small cargos only, or both as before.
+- IAS can build without playing (`IAS.Mode`, new choice BuildOnly): TGoat raises
+  the scanners to `IAS.AnomalyLevel` and builds the Control Center, starts no
+  mission and makes no more lithium. The missions under way are finished and
+  their rewards claimed first, then TGoat stops the conversions it runs.
+- `IAS.ControlCenter.Level` (0, off): raises each unlocked Control Center
+  building to this level on every planet with a scanner, even when a level does
+  not pay back.
+- Supply flights for IAS (`IAS.Transports`, off by default): when a scanner or a
+  Control Center level misses only resources, TGoat brings them by fleet, and
+  AutoMine leaves them for that level. The flights use the settings of
+  `Brain.Transports`.
+- The IAS page has a Planets part: one tile per planet with its scanner, its
+  Control Center buildings, the level being built, the supply flight on its way
+  and what is still missing.
+
+### Changed
+
+- A list of planets and moons no longer offers those already in it, and a
+  setting that only makes sense for moons offers only moons, such as the target
+  of the jump gate.
+- Discovery flights have their own name and sign on the Map, instead of
+  "Flight".
+- The IAS page is drawn instead of written: gauges, pictures and levels, and
+  the long explanations are gone.
+- The Sector of the AutoFarm page is redrawn: one band per galaxy, only the
+  parts you scan, a diamond per target and the names of your planets.
+- Satellites, crawlers and defences have their picture on the Map, like ships.
+- An import from TBot 3.6 turns an active `IntensiveResearch` into a burst, with
+  its number of ships and its gaps.
+
+### Fixed
+
+- The menus that add a planet or a moon in the Settings are no longer cut by the
+  edge of their card.
+- The menu that sorts the features on the Map works again.
+- The drawings and the 3D models of the small cargo and the large cargo are no
+  longer swapped.
+- An account that nothing has read yet says so, and why, instead of showing 0
+  resources and 0 fleet slots.
+- The AutoFarm page no longer shows "Being probed" or "Attack in flight" for
+  fleets that came home while AutoFarm was off.
+- A Control Center level that the game greys out for lack of resources or a full
+  building queue is tried again as soon as it can be, not hours later.
+- The next Control Center level is ordered when the one being built ends, even if
+  TGoat was restarted meanwhile or you started it yourself. It could wait up to a
+  day.
+- A supply flight from several origins no longer gives up when the metal of an
+  origin alone would fill its cargo ships: it takes the crystal or deuterium
+  that is missing.
+
 ## [0.3.1] - 2026-12-26
 
 TGoat can start with Windows, and two faults reported by players are fixed.

@@ -32,7 +32,7 @@
     </ul>
   </nav>
   <aside class="alpha-banner" role="note" aria-label="Warning">
-    <p><strong>TGoat 0.3.1.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="#alpha">Read the warnings before you start.</a></p>
+    <p><strong>TGoat 0.4.0.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="#alpha">Read the warnings before you start.</a></p>
   </aside>
 </div>
 
@@ -106,7 +106,7 @@
 <div class="warn" role="note">
 <p class="note-title">Warnings</p>
 <ul>
-  <li><strong>Bugs happen.</strong> TGoat can crash or do what you did not want. An alpha (such as 0.4.0-alpha.1, on <code>Update.Channel</code> Alpha) brings new features before many players have tried them, and may change settings and files between builds.</li>
+  <li><strong>Bugs happen.</strong> TGoat can crash or do what you did not want. An alpha (such as 0.5.0-alpha.1, on <code>Update.Channel</code> Alpha) brings new features before many players have tried them, and may change settings and files between builds.</li>
   <li><strong>Bots break OGame's rules.</strong> Gameforge can ban an account that uses one. Try TGoat on a secondary account first. <a href="index.html#footprint">What TGoat does to stay discreet</a>, and what it cannot hide.</li>
   <li><strong>Its actions in the game are real.</strong> A bug can cost you ships or resources.</li>
   <li><strong>Back up <code>config/</code> and <code>data/</code> before you update.</strong> An alpha may not convert your old files.</li>
@@ -293,7 +293,7 @@ docker compose up -d</code></pre>
 <ol>
   <li>Set <code>WebUI.Urls</code> to <code>http://0.0.0.0:9090</code> and restart TGoat. The game proxy of the OGame page follows on port 9091.</li>
   <li>Allow ports 9090 and 9091 in the firewall of that computer (on Windows, Windows Defender Firewall asks the first time; answer for private networks only).</li>
-  <li>On the other device, open <code>http://</code> followed by the computer's address on your network and <code>:9090</code>, such as <code>http://192.168.1.20:9090</code>.</li>
+  <li>On the other device, open <code>http://</code> followed by the computer's address on your network and <code>:9090</code>, such as <code>http://192.168.1.20:9090</code>. On a phone, add <code>/pocket</code> for the <a href="interface.html#ui-pocket">light page</a>.</li>
 </ol>
 <p>TGoat now asks for a password, since another device can reach it (<a href="#webui-signin">how to create it</a>). To use the computer's name instead of its address, such as <code>http://mypc:9090</code>, add it to <code>WebUI.AllowedHosts</code> (<a href="#reverse-proxy">details</a>). Never open these ports on your internet box: from outside, use an SSH tunnel as below.</p>
 
@@ -442,7 +442,7 @@ sha256sum --ignore-missing -c checksums.txt</code></pre>
 </section>
 
 <footer>
-  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/start.html</code> in the project. Build 0.3.1. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
+  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/start.html</code> in the project. Build 0.4.0. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
 </footer>
 
 </main>

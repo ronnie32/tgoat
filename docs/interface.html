@@ -32,7 +32,7 @@
     </ul>
   </nav>
   <aside class="alpha-banner" role="note" aria-label="Warning">
-    <p><strong>TGoat 0.3.1.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
+    <p><strong>TGoat 0.4.0.</strong> Using a bot breaks OGame's rules and can get your account banned. Start with every feature off and try it on a secondary account first. Back up <code>config/</code> and <code>data/</code> before each update. <a href="start.html#alpha">Read the warnings before you start.</a></p>
   </aside>
 </div>
 
@@ -42,6 +42,7 @@
   <ol>
     <li><a href="#ui-first-run">First run: adding your account</a></li>
     <li><a href="#ui-map">Map</a></li>
+    <li><a href="#ui-pocket">Pocket</a></li>
     <li><a href="#ui-empire">Empire</a></li>
     <li><a href="#ui-deck">Command deck</a></li>
     <li><a href="#ui-autofarm">AutoFarm</a></li>
@@ -118,7 +119,8 @@
 </ul>
 
 <h4 id="ui-bays">Fleet slots</h4>
-<p>Each fleet slot is a bay. A bay in use shows its mission and fills up until the fleet is back; an empty one is free. Hover it for the route and the time, click it to open the fleet. Below, one star per expedition slot.</p>
+<p>Each fleet slot is a bay. A bay in use shows its mission and fills up until the fleet is back. A <strong>hatched</strong> one is free, but kept for the next fleet of the feature whose sign and colour it wears. An empty one is free for any feature. Hover a bay for the route and the time, click it to open the fleet. Below, one star per expedition slot.</p>
+<p>Open <strong>Fleet slots by feature</strong> to see who may use them, first served first: the fleets in flight, the slots kept, then the empty places up to the feature's maximum. <strong>Change the order</strong> opens <a href="#ui-priorities">the priority list</a>. A last line counts the slots nothing takes: your <code>General.SlotsToLeaveFree</code>, or one the Defender keeps for a fleet save.</p>
 <div class="table-wrap" role="region" aria-label="What a bay shows" tabindex="0">
 <table>
   <caption class="sr-only">The signs of the fleet slots</caption>
@@ -131,6 +133,8 @@
     <tr><th scope="row">Arrow down, blue</th><td>Deployment</td></tr>
     <tr><th scope="row">Magnet, blue</th><td>Harvest</td></tr>
     <tr><th scope="row">Flag, blue</th><td>Colony ship</td></tr>
+    <tr><th scope="row">Magnifier, grey</th><td>Discovery</td></tr>
+    <tr><th scope="row">Disc, grey, hatched</th><td>Always left free for you</td></tr>
     <tr><th scope="row">Shield, gold</th><td>Fleet save</td></tr>
     <tr data-paid="orion"><th scope="row">Diamond, orange</th><td><a href="#orion-play">IAS</a></td></tr>
   </tbody>
@@ -275,10 +279,12 @@
 <h4 id="orion-play">IAS</h4>
 <p>Project Orion (OGame 13.2) adds anomalies you scan for yourself. In the game it is the <strong>IAS</strong> entry of the menu (Interstellar Anomaly Scanner, on the English servers), and TGoat calls it IAS too. You activate one, send a fleet to hold it, and waves of NPC traders or pirates come. Each wave leaves a reward that you claim with lithium. TGoat plays it with <code>IAS.Active</code> (off by default), without the Brain. It plays a card only when the reward pays back the lithium, the fuel and the losses it expects: lithium made from metal costs 3 metal a unit, so a weak card loses resources.</p>
 <p>By default (<code>IAS.Mode</code> Suggest) each mission comes to you as a <a href="#ui-proposals">proposal</a>: the card, the fleet TGoat would send, the reward against what it costs, and how long it lasts. Accept it and TGoat checks the card again, activates the anomaly and sends the fleet. Refuse it on the <a href="#ui-orion">IAS page</a> and TGoat leaves that card. With Auto, TGoat does it on its own.</p>
+<p>To have TGoat build without playing, choose BuildOnly in <code>IAS.Mode</code> and leave <code>IAS.Active</code> on. No scan, no mission, no lithium: it raises the scanners and the Control Center only. If missions are under way, it finishes them, claims their rewards, then stops the conversions it runs. After that, the lithium is yours: TGoat leaves what you convert alone.</p>
 <details>
 <summary>Scanners, lithium, which cards it plays, the fleet and the rewards</summary>
 <ul>
   <li><strong>Scanners</strong>: the anomaly scanner is a facility, one per planet. The levels of all your scanners added together set the highest anomaly level you can scan. TGoat raises that sum to <code>IAS.AnomalyLevel</code> (10), one level at a time, always on the planet whose scanner is lowest. Level 1 costs 90 metal, 45 crystal and 15 deuterium and each level costs 1.5 times the one before, so a level on each planet is far cheaper than many on one. A level takes a field. A level that delays AutoMine by at most <code>IAS.BuildAhead</code> (10 minutes) goes first: it may use the stock AutoMine is saving, and takes the next turn when the building queue is busy. A longer one waits for a free queue and for what the Brain leaves (<code>Brain.SpendingPriority.IAS</code>). The IAS page says what the next level waits for and when TGoat looks again; a setting you change is looked at within a minute or two. Each level built also gives at once four hours of its planet's new lithium output (672 for a first level on a speed 10 universe, 1,484 for a level 2), far more than a low level costs. But claims and scans cost lithium in proportion to your lithium capacity per scanner level, and each level on a planet raises that capacity by a tenth: measured in game, the same cards cost twice as much lithium with scanners summing 65 as with 18. So keep scanners low and spread over many planets. <code>IAS.ScannerLithium</code> (off) raises scanners past <code>IAS.AnomalyLevel</code> for their one-off lithium.</li>
+  <li><strong>Supply flights</strong>: a colony often cannot pay for its next scanner or Control Center level. With <code>IAS.Transports.Active</code> (off), when resources are all that level misses, TGoat sends them from the origins of <code>Brain.Transports</code>, with its cargo ship, its least time saved and its fleet slots; <code>Brain.Transports.Active</code> must be on. One flight per planet, and never more scanner levels than <code>IAS.AnomalyLevel</code> still asks for. If the building queue is busy, the flight leaves in time to land just before it frees. What it brings is kept for that level for a day after the landing: AutoMine does not spend it.</li>
   <li><strong>Lithium</strong>: a planet with a scanner converts 3 metal, 2 crystal, 1 deuterium or 100 food into one lithium, up to a limit an hour that grows with its scanner (168 at level 1 on a speed 10 universe). The storage holds one week of production. TGoat converts the food your population does not eat first: that lithium costs almost nothing. Metal, deuterium and crystal come next (<code>IAS.Lithium.Sources</code>), only to keep <code>IAS.Lithium.ReserveHours</code> (6) hours of production in stock, and never from what the Brain keeps. A full stock goes first, since what it produces is lost.</li>
   <li><strong>Scans</strong>: a scan costs half an hour of your lithium capacity, times the level scanned over the highest level you can scan, whatever its range (84 with one scanner at level 1, 1,541 at level 16 with a sum of 16). The claims of a card cost a quarter of an hour of that capacity for each wave, scaled the same way. TGoat reads both prices in the game. It shows up to 3 cards. TGoat scans only when a discovery slot is free and the lithium pays the scan while still covering the claims of the missions under way. <code>IAS.Range</code> (10 systems) keeps flights short; <code>IAS.Level</code> (0) scans at <code>IAS.AnomalyLevel</code>.</li>
   <li><strong>Discovery slots</strong>: at most 2 anomalies are active at once. The Scanner tab sells one more for 3 million metal, 1.5 million crystal and 750,000 deuterium, the next one for 15 times more. With <code>IAS.BuyDiscoverySlot.Active</code> (off), TGoat buys it when it pays back within <code>IAS.BuyDiscoverySlot.PaybackDays</code> (30): IAS's profit a day over the last 14 days (rewards claimed, less what the lithium conversions used), per slot you have, times the share of its checks that found every slot taken. It waits for a full day of records and for the limit to be full on at least a quarter of its checks, and pays from a planet with a scanner, after the Brain's reserves. It never buys more scan results: at 300 million metal and more, they never pay back.</li>
@@ -286,7 +292,7 @@
   <li><strong>The fleet</strong>: for a delivery, cargo ships only, since any warship makes the traders flee, with <code>IAS.CargoMargin</code> (10%) more capacity than the game asks. For a combat, TGoat simulates every wave in a row, losses carried over, and sends the cheapest fleet that wins them all with <code>IAS.CombatMargin</code> (25%) more enemy ships. When the game hides the waves, it spies the anomaly first with <code>IAS.SpyProbes</code> (3). The fleet leaves from the planet or moon with the shortest flight, the moon when both are equal since no phalanx sees it leave, and arrives before the first wave, within <code>IAS.Slots</code> (1) fleet.</li>
   <li><strong>Leaving later</strong>: the game charges the holding fuel for the whole step you pick (1, 2, 4 or 8 hours) and sends the fleet home at the last wave, so a fleet that arrives long before the first wave pays for hours it does not need. With <code>IAS.LateDeparture</code> (off), TGoat reads each wave's time on the IAS Missions tab and, when it saves deuterium, sends the fleet later or slower: it lands at least 5 minutes before the first wave, and a shorter step covers it until the last one. A slower flight is used only if the fleet is still home before the immediate send would have brought it back. Until it leaves, its ships and its IAS slot are kept for it, even across a restart, and the log says what it saves, such as "holds 4 h instead of 8 h, saves 1,200 deuterium". Never when the departure or the flight would fall in your sleep or a break.</li>
   <li><strong>Rewards</strong>: they come after each wave, by NPC transport to the planet or moon that scanned. <code>IAS.FromMoon</code> (off) scans from the moon of the scanning planet, so the rewards land there, out of sight of any phalanx; they stay on the moon until you or AutoRepatriate bring them to a planet. TGoat claims them wave by wave with lithium, soon after each wave, never with dark matter. Unclaimed rewards are lost one hour after the anomaly ends, so the lithium of the claims is kept aside before any new scan. If it still runs short, TGoat claims the waves it pays first, in order, and tells you when your production covers the rest. When waiting rewards would be lost before that, every planet with a scanner converts as fast as its stock allows, past the Brain's reserves, until the claim is paid. When the anomaly ends, the game sends the holding fleet home. When the game says a mission changed, TGoat reads that mission's row alone, as the game's own page does, rather than the whole IAS page; its planned reads stay in case the game says nothing.</li>
-  <li><strong>Control Center</strong>: seven buildings on each planet with a scanner, unlocked for the whole account by finishing an anomaly mission of level 50, 100 and so on up to 350. Each level adds 0.2% to one kind of reward (ships, lithium, metal, crystal, artifacts and lifeform experience, deuterium), and the Catalytic Converter takes 0.05% off what the lithium conversions use. The bonuses of all planets add up. TGoat builds a level only when it pays its cost back within <code>IAS.ControlCenter.PaybackDays</code> (60): what a level adds is 0.2% of what that kind of reward really brought in over the last 14 days, at your trade rate (TGoat keeps that record in <code>data/&lt;id&gt;/ias/income.json</code>). It reads each level's cost in the game and starts with the lowest level, on any planet, since it is the cheapest. It shares the building queue and the stock with AutoMine like the scanners (<code>IAS.BuildAhead</code>). <code>IAS.ControlCenter.Active</code> turns it off.</li>
+  <li><strong>Control Center</strong>: seven buildings on each planet with a scanner, unlocked for the whole account by finishing an anomaly mission of level 50, 100 and so on up to 350. Each level adds 0.2% to one kind of reward (ships, lithium, metal, crystal, artifacts and lifeform experience, deuterium), and the Catalytic Converter takes 0.05% off what the lithium conversions use. The bonuses of all planets add up. TGoat builds a level only when it pays its cost back within <code>IAS.ControlCenter.PaybackDays</code> (60): what a level adds is 0.2% of what that kind of reward really brought in over the last 14 days, at your trade rate (TGoat keeps that record in <code>data/&lt;id&gt;/ias/income.json</code>). To build without waiting for a payback, set <code>IAS.ControlCenter.Level</code> (0): each unlocked building goes up to that level on every planet with a scanner, the levels that pay back first, then the cheapest. TGoat reads each level's cost in the game and starts with the lowest level, on any planet, since it is the cheapest. It shares the building queue and the stock with AutoMine like the scanners (<code>IAS.BuildAhead</code>). <code>IAS.ControlCenter.Active</code> turns it off.</li>
   <li><strong>Sleep and breaks come first</strong>: no mission whose fleet would hold during your sleep or a break, except a PvE delivery with <code>IAS.AllowDuringSleep</code>; a fleet that would is recalled before.</li>
   <li><strong>PvP attacks</strong>: players report no overview alert when someone attacks a fleet holding an anomaly, and the event list never shows the NPC waves coming to it. The attacker shows on the IAS page. So while one of your fleets holds a PvP anomaly, TGoat reads the IAS Missions tab every 1 to 5 minutes (faster on fast universes, every minute in Rage). Each row shows another player's fleet with the picture of its mission. The picture of your own fleets means the Anomaly Encounter: that fleet comes to join the anomaly and holds it with yours. Probes alone only spy. Anything else is an attack. On a PvP anomaly, the game offers other players an attack mission as well as joining, and an attack fights whoever holds the anomaly and goes home at once. So TGoat recalls your fleet before an attack only (<code>IAS.RecallOnThreat</code>, on), after claiming what is waiting if there is time; you are told who comes and when. A player who joins, or probes, leave your fleet in place (<code>IAS.RecallOnJoin</code> recalls it for a player who joins too). An attack that lands before your fleet, still on its way, finds nobody: nothing is recalled. NPC waves never trigger it, and nothing is recalled from a PvE anomaly, which the game says cannot be attacked. The Defender also watches the event list, where each fleet's mission is written. With <code>IAS.ReturnAfterDodge</code> set to 1 or more (0 by default), a fleet goes back right away, timed to land a few seconds after the attack, so no wave is lost when the ships are at hand. The IAS page says where the return stands; a restart forgets a return still waiting. No attack has been seen in the game yet, so tell us if a recall comes too late or for nothing.</li>
   <li><strong>Before an attack</strong>: probes of another player on your anomaly often come before an attack, so TGoat then reads the IAS Missions tab every minute for an hour; the Defender tells it when it sees them first. When an attack comes and a wave lands before it, <code>IAS.RecallLead</code> (0, off) keeps your fleet to take that wave and recalls it that many seconds before the attack lands, at the second, even if the tab cannot be read then. When the tab shows the attacker's ships, <code>IAS.Stand</code> (off) simulates the fight, the attacker's research taken 3 levels above yours: your fleet stays when it wins almost every fight and loses less than leaving would cost. The Defender follows both choices and recalls the fleet itself only if TGoat's recall did not go out.</li>
@@ -321,11 +327,26 @@
 
 <h4>The bridge view</h4>
 <figure>
-  <a href="img/bridge.webp"><img src="img/bridge.webp" width="768" height="480" loading="lazy" alt="The bridge view: three cargo ships seen from behind in 3D, with planets ahead; at the top the route from Morrow to Helion and the fleet picker; at the bottom left the arrival in 04:53; at the bottom right the ships and the cargo."></a>
+  <a href="img/bridge.webp"><img src="img/bridge.webp" width="768" height="480" loading="lazy" alt="The bridge view: large and small cargo ships seen from behind in 3D, with planets ahead; at the top the route from Brackwater to Helion and the fleet picker; at the bottom left the time before the arrival; at the bottom right the ships and the cargo."></a>
   <figcaption>The bridge view, behind a transport on its way to Helion.</figcaption>
 </figure>
 <p><strong>Bridge view</strong> (<kbd>B</kbd>) follows a fleet in flight from behind, in 3D, with the ships it really carries. Around it: its route, its countdown and its cargo. A list at the top changes fleet. <strong>Back to the map</strong> or <kbd>Esc</kbd> leaves.</p>
 <p>It needs a wide screen and a browser with 3D graphics. While the instance is not connected, the button is greyed out.</p>
+
+<h3 id="ui-pocket">Pocket</h3>
+<p>Pocket shows every account on one light page, made for a phone. It loads no map and no 3D.</p>
+<figure class="phone">
+  <a href="img/pocket.webp"><img src="img/pocket.webp" width="375" height="812" loading="lazy" alt="Pocket on a phone: an attack on Vega with its countdown and the answer of the Defender, then each account with its fleet slots, its resources, what comes next and its commands."></a>
+  <figcaption>Pocket on a phone: one attack, two accounts.</figcaption>
+</figure>
+<ul>
+  <li><strong>At the top</strong>: the attacks on all your accounts, the nearest first, with what the Defender does.</li>
+  <li><strong>For each account</strong>: whether it sleeps and until when, its fleet slots, its expeditions, the resources of all its planets and moons, and the next four events. A golden line beside the text marks what needs a look: a login that fails, a feature that is stuck, the Defender turned off.</li>
+  <li><strong>Wake up</strong> or <strong>Sleep for 1 hour</strong>, and links to the map and the logs. Tap a fleet or a feature to open it on the map.</li>
+  <li>Tap the name of an account to fold it. The page remembers it.</li>
+  <li>If TGoat stops answering, the page says so and gives the time of what you see.</li>
+</ul>
+<p>Put it on your home screen: open <code>/pocket</code> on the phone, then <strong>Add to Home Screen</strong> in the menu of the browser. To reach TGoat from the phone, see <a href="start.html#lan">From a phone or another computer at home</a>.</p>
 
 <h3 id="ui-empire">Empire</h3>
 <p>The Empire page shows all your planets and moons at once, without the Commander. It shows what TGoat already knows, so opening it asks the game nothing.</p>
@@ -367,7 +388,7 @@
 <p>Aboard a fleet, you fly its real route at its real speed. The planets of the other players along the way are at their real coordinates, with their names and whether they are inactive. They come from the public files of the universe, which the game publishes and TGoat reads once a day: nothing is asked to the game, and a planet settled today shows tomorrow. Distances are stretched near you and squeezed far away, so that something always goes by. With <strong>×10</strong> or <strong>×60</strong>, you see the rest of the trip pass. When the fleet lands, you are back in port.</p>
 <div class="figs">
 <figure>
-  <a href="img/deck-aboard.webp"><img src="img/deck-aboard.webp" width="768" height="480" loading="lazy" alt="The cockpit aboard a fleet save on its way back to Helion Watch: planets ahead, one framed by gold brackets; the hologram shows the route as a gold line; on the left screen the countdown and the trip, on the right screen the cargo and the ships of the fleet as holograms with their number."></a>
+  <a href="img/deck-aboard.webp"><img src="img/deck-aboard.webp" width="768" height="480" loading="lazy" alt="The cockpit aboard a deployment on its way to Helion Watch: planets and other fleets ahead; the hologram shows the ship among its nearest planets; on the left screen the countdown and the trip, on the right screen the cargo and the ships of the fleet as holograms with their number."></a>
   <figcaption>Aboard a fleet, on its real route.</figcaption>
 </figure>
 <figure>
@@ -433,8 +454,8 @@
 <h3 id="ui-autofarm">AutoFarm</h3>
 <p>The AutoFarm page shows what AutoFarm scanned, each target with its state and the reason, and the attacks it sent. It refreshes every 10 seconds.</p>
 <figure>
-  <a href="img/autofarm.webp"><img src="img/autofarm.webp" width="768" height="480" loading="lazy" alt="The top of the AutoFarm page: the console with its radar, fleet slots and haul, the buttons See the targets on the map and AutoFarm settings, and the sector with one row per galaxy: galaxy 3 is open, with tinted columns, a scan line and coloured diamonds for targets."></a>
-  <figcaption>The console and the sector: one row per galaxy, the one being scanned open.</figcaption>
+  <a href="img/autofarm.webp"><img src="img/autofarm.webp" width="768" height="480" loading="lazy" alt="The top of the AutoFarm page: the console with its radar, fleet slots and haul, the buttons See the targets on the map and AutoFarm settings, and the sector with one band per galaxy: on galaxy 3, the scanned part is light, coloured diamonds stand above the systems of the targets, and your planets are gold dots with their name."></a>
+  <figcaption>The console and the sector: one band per galaxy, a diamond per target.</figcaption>
 </figure>
 <p>The console at the top has three instruments:</p>
 <ul>
@@ -443,7 +464,7 @@
   <li><strong>Haul</strong> piles up the latest raids. Full crates are back, outlined ones are on their way, red ones were lost. The figure is what the raids that came back earned, or with a ~ what is still on its way.</li>
 </ul>
 <p><strong>See the targets on the map</strong> and <strong>AutoFarm settings</strong> lead to the Map and to its settings.</p>
-<p><strong>Sector</strong> has one row per galaxy, systems from left to right. The galaxy being scanned opens to its positions, 1 at the top. Tinted columns are scanned systems, pink where targets were found, and the white "scan" line is where the scan is now. Hover a diamond to read its reason; click it to find it in the table.</p>
+<p><strong>Sector</strong> has one band per galaxy, systems from left to right. Only the parts AutoFarm scans are drawn, with a hatched cut between two of them. The light part of the band is scanned, and the white line is where the scan is now. Each target is a diamond above its system; several in one system pile up. Your planets are the gold dots below. Hover a diamond to read its reason; click it to find it in the table.</p>
 <figure>
   <a href="img/autofarm-targets.webp"><img src="img/autofarm-targets.webp" width="768" height="480" loading="lazy" alt="The Targets table: each row gives the target's planet, name and coordinates, its state with a coloured diamond, the loot of the report on a meter, the reason, and the age of the report."></a>
   <figcaption>Each target with its state, its loot and the reason. The longer the meter, the richer the target.</figcaption>
@@ -460,7 +481,7 @@
     <tr><th scope="row">Blue, filled</th><td><strong>Being probed</strong></td></tr>
     <tr><th scope="row">Blue, hollow</th><td><strong>Needs probes</strong>: no report, or an expired one</td></tr>
     <tr><th scope="row">Red, hollow</th><td><strong>Probes failed</strong>: the report lacks details</td></tr>
-    <tr><th scope="row">Grey, hollow</th><td><strong>Not suitable</strong>, or <strong>Idle</strong> (resting after a raid)</td></tr>
+    <tr><th scope="row">Grey, hollow</th><td><strong>Not suitable</strong>, or <strong>Idle</strong> (resting after a raid, or its fleet is home and AutoFarm has not run since)</td></tr>
   </tbody>
 </table>
 </div>
@@ -471,16 +492,21 @@
 <h3 id="ui-orion">IAS</h3>
 <p>The IAS page shows what <a href="#orion-play">IAS</a> does at a glance, drawn like the <a href="#ui-map">map</a>. It refreshes every 10 seconds and asks the game nothing. Only your <strong>Accept</strong> sends anything. <strong>Details</strong> opens the figures and the reasons of a part; hover an echo, a card or a mark for its own.</p>
 <figure>
-  <a href="img/ias.webp"><img src="img/ias.webp" width="768" height="480" loading="lazy" alt="The IAS page: on the left the state, lithium, scanners and Control Center; at the top a proposed mission, Small Resource Delivery, with Accept and Refuse; below, the scanned systems as a fan with a diamond or a triangle per anomaly and the fleets on their way, the two anomalies TGoat leaves alone with the reason, and the time chart of the missions."></a>
+  <a href="img/ias.webp"><img src="img/ias.webp" width="768" height="480" loading="lazy" alt="The IAS page: on the left the state, the lithium and scanner gauges and one picture per Control Center bonus, greyed while locked; at the top a proposed mission, Small Resource Delivery, with Accept and Refuse; below, the scanned systems as a fan with a diamond or a triangle per anomaly and the fleets on their way."></a>
   <figcaption>The IAS page: a mission waits for an answer, two others are under way.</figcaption>
 </figure>
 <ul>
-  <li><strong>Left column</strong>: IAS's state, your <strong>lithium</strong> on a gauge (the mark is the reserve, the gold dots what the claims to come need), the sum of your <strong>scanners</strong> against <code>IAS.AnomalyLevel</code> with the level being built or when TGoat tries the next one, and the <strong>Control Center</strong>.</li>
+  <li><strong>Left column</strong>: IAS's state, your <strong>lithium</strong> on a gauge (the mark is the reserve, the gold dots what the claims to come need), the sum of your <strong>scanners</strong> against <code>IAS.AnomalyLevel</code> and one picture per <strong>Control Center</strong> bonus with what it gives. A greyed one is locked until your scanners add up to the level shown, such as L150.</li>
   <li><strong>Waiting for your answer</strong>: a mission TGoat proposes, its reward, its return and the time left. <strong>Accept</strong> checks it again and plays it. <strong>Refuse</strong> leaves that card for good.</li>
   <li><strong>Anomalies</strong>: the last scan, systems across and positions from 1 (inside) to 16 (outside), your planets in gold. A diamond is a delivery, a triangle a combat: filled blue when played, gold when proposed, with a red dashed ring when it is PvP. Beside it, its return, or the wave your fleet holds. Fleets on their way show the time left. Under it, each other card with its reward, what became of it and its return.</li>
   <li><strong>Missions</strong>: one lane per mission with the way out in pink, the hold, the way home dashed, the next wave as a gold disc with its number and, in red, the hour unclaimed rewards are lost. The line below the lanes says what each mark means. Only the next event is named.</li>
-  <li><strong>What cards pay</strong>, folded: what TGoat learned from every card it judged and every mission it played (the last 500 cards, in <code>data/&lt;id&gt;/ias/cards.json</code>).</li>
+  <li><strong>1 lithium of claims brings</strong>: what each kind of card has paid, from every card TGoat judged and every mission it played (the last 500 cards, in <code>data/&lt;id&gt;/ias/cards.json</code>).</li>
 </ul>
+<figure>
+  <a href="img/ias-planets.webp"><img src="img/ias-planets.webp" width="768" height="417" loading="lazy" alt="The Planets part of the IAS page, one tile per planet with the level of its scanner and Control Center buildings: Homeworld makes lithium from food, Helion raises its scanner from 2 to 3 with a striped progress bar, a large cargo flies to Morrow with metal, crystal and deuterium, Tessera misses crystal and deuterium, Calder is locked."></a>
+  <figcaption>Planets: what each one builds, what is flying to it and what it misses.</figcaption>
+</figure>
+<p><strong>Planets</strong> has one tile per planet: the level of its scanner and of its Control Center buildings, and the lithium it makes. A blue level is being built, with its bar. A gold dashed one comes next: under it, the supply flight on its way with its cargo, or what is still missing.</p>
 </section>
 
 <h3 id="ui-settings">Settings</h3>
@@ -827,7 +853,7 @@
 <p>Changed meaning: <code>max_level_reached</code> and <code>return_too_slow</code> no longer stop a planet; it is checked again in 11 to 13 hours. For lifeform research, <code>max_level_reached</code> stops it only once all 18 research slots are open. <code>more_expensive_than_mine</code> compares paybacks in days. <code>energy_deficit</code> also covers energy built ahead of a mine.</p>
 </details>
 <details>
-<summary>Every other reason code (343)</summary>
+<summary>Every other reason code (347)</summary>
 <div class="table-wrap" role="region" aria-label="Other reason codes" tabindex="0">
 <table class="wide">
   <caption class="sr-only">Every other reason code, by feature</caption>
@@ -943,10 +969,12 @@
     <tr><th scope="row"><code>classic_fleet_not_safe</code></th><td>AutoFarm</td><td>Without the combat planner, the fleet does not win every battle simulation without loss: no attack.</td></tr>
     <tr data-paid="orion"><th scope="row"><code>orion_disabled</code>, <code>orion_held</code></th><td>IAS</td><td><code>IAS.Active</code> is false: no scanner is built, no conversion changed, no anomaly played; or the account sleeps, is on a break or in manual mode: IAS reads nothing until it is back (a conversion that runs goes on, as in the game).</td></tr>
     <tr data-paid="orion"><th scope="row"><code>orion_scanner_built</code>, <code>orion_scanner_waiting</code></th><td>IAS</td><td>A scanner level was ordered on the planet whose scanner is lowest; or the next level waits, and the detail says for each candidate planet what holds it: a busy building queue and when it ends, a build AutoMine can start first, the resources the Brain keeps, or the game's own refusal. The log says it once each time the reason or the target changes.</td></tr>
+    <tr data-paid="orion"><th scope="row"><code>orion_supply_sent</code>, <code>orion_supply_blocked</code></th><td>IAS</td><td>With <code>IAS.Transports</code>, a fleet brings what a scanner or Control Center level misses: the detail gives the fleet, its cargo and its landing. Or a setting stops these flights, and the detail names it, for example <code>Brain.Transports.Active</code>.</td></tr>
     <tr data-paid="orion"><th scope="row"><code>orion_scanners_done</code>, <code>orion_scanners_off</code>, <code>orion_scanners_no_room</code>, <code>orion_scanners_unread</code></th><td>IAS</td><td>Your scanners add up to <code>IAS.AnomalyLevel</code>; <code>IAS.AnomalyLevel</code> is 0; no planet can take one more level (no free field, the last one kept for the terraformer, or in <code>Brain.AutoMine.Exclude</code>); a facilities page could not be read, tried again within the hour.</td></tr>
-    <tr data-paid="orion"><th scope="row"><code>orion_control_built</code>, <code>orion_control_waiting</code></th><td>IAS</td><td>A Control Center level was ordered, the one that pays back fastest; or a level that pays back waits, and the detail says what holds it: its cost not read yet, a busy building queue, a build AutoMine can start first, the resources the Brain keeps, or the game's own refusal.</td></tr>
-    <tr data-paid="orion"><th scope="row"><code>orion_control_none</code>, <code>orion_control_locked</code>, <code>orion_control_off</code>, <code>orion_control_unread</code></th><td>IAS</td><td>No unlocked Control Center level pays back within <code>IAS.ControlCenter.PaybackDays</code>, each building with its cost, what it adds a day and its payback; every building is still locked; <code>IAS.ControlCenter.Active</code> is false; no planet has a scanner yet, or a Control Center could not be read.</td></tr>
+    <tr data-paid="orion"><th scope="row"><code>orion_control_built</code>, <code>orion_control_waiting</code></th><td>IAS</td><td>A Control Center level was ordered: the one that pays back fastest, else the cheapest <code>IAS.ControlCenter.Level</code> asks for; or the next level waits, and the detail says what holds it: its cost not read yet, a busy building queue, a build AutoMine can start first, the resources the Brain keeps, or the game's own refusal.</td></tr>
+    <tr data-paid="orion"><th scope="row"><code>orion_control_none</code>, <code>orion_control_locked</code>, <code>orion_control_off</code>, <code>orion_control_unread</code></th><td>IAS</td><td>No unlocked Control Center level pays back within <code>IAS.ControlCenter.PaybackDays</code>, each building with its cost, what it adds a day and its payback, and <code>IAS.ControlCenter.Level</code> asks for no more; every building is still locked; <code>IAS.ControlCenter.Active</code> is false; no planet has a scanner yet, or a Control Center could not be read.</td></tr>
     <tr data-paid="orion"><th scope="row"><code>orion_lithium_changed</code>, <code>orion_lithium_kept</code>, <code>orion_lithium_none</code></th><td>IAS</td><td>A lithium conversion was started, changed or stopped, each with its reason, also at full speed for a claim about to be lost; nothing needed a change; no planet has a scanner yet.</td></tr>
+    <tr data-paid="orion"><th scope="row"><code>orion_build_only</code>, <code>orion_lithium_left</code></th><td>IAS</td><td><code>IAS.Mode</code> is BuildOnly: no scan and no new mission, and TGoat makes no lithium; the detail says how many missions are still followed until their rewards are claimed.</td></tr>
     <tr data-paid="orion"><th scope="row"><code>orion_lithium_unread</code>, <code>orion_lithium_refused</code></th><td>IAS</td><td>A Lithium tab could not be read, tried again within the hour; the game refused a conversion, with its message.</td></tr>
     <tr data-paid="orion"><th scope="row"><code>orion_waiting</code>, <code>orion_settings</code></th><td>IAS</td><td>No game session yet, or the Missions tab could not be read: tried again at the next pass; or <code>IAS.Delivery</code> and <code>IAS.Combat</code> are both off, or <code>IAS.Slots</code> is below 1.</td></tr>
     <tr data-paid="orion"><th scope="row"><code>orion_scan_skipped</code>, <code>orion_scanned</code></th><td>IAS</td><td>No scan now: lithium short for the scan plus the claims to come, discovery limit reached, IAS slots busy, sleep or a break too close. The line says which and when it tries again. Or a scan was made: its cards.</td></tr>
@@ -1213,7 +1241,7 @@
 <summary>Several tabs, small screens (4)</summary>
 <ul>
   <li>Open as many tabs as you like: they share one live connection to TGoat.</li>
-  <li>Every page works on a phone, except the command deck and the bridge view.</li>
+  <li>On a phone, start with <a href="#ui-pocket">Pocket</a>. Every other page works too, except the command deck and the bridge view.</li>
   <li>On a narrow screen, <strong>Live</strong> shows only when the link is lost. On a phone, it is hidden.</li>
   <li>On a narrow screen, the theme switch moves to the command palette.</li>
 </ul>
@@ -1221,7 +1249,7 @@
 </section>
 
 <footer>
-  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/interface.html</code> in the project. Build 0.3.1. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
+  <p>TGoat, the successor of TBot 3.6 (C#) and ogamed. Made by Zeus (<code>zeus8000</code> on Discord). This page is <code>docs/interface.html</code> in the project. Build 0.4.0. <a href="https://github.com/ronnie32/tgoat/blob/main/CHANGELOG.md">Changelog</a>.</p>
 </footer>
 
 </main>
